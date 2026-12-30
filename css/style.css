@@ -267,6 +267,22 @@ a{color:var(--teal-dark)}
 .num-badge{font-size:1.5rem;font-weight:900;color:#c73e36;background:#fdecea;border-radius:12px;padding:6px 14px;flex:0 0 auto}
 .emergency-num.primary .num-badge{background:rgba(255,255,255,.22);color:#fff}
 
+.emergency-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.emergency-tab{flex:1 1 150px;background:#fdecea;border:1.5px solid #f0b9b4;color:#8f1d1d;font-family:inherit;font-weight:900;font-size:1rem;padding:12px 16px;border-radius:999px;cursor:pointer;transition:.2s}
+.emergency-tab:hover{border-color:#e2605a}
+.emergency-tab.is-active{background:linear-gradient(135deg,#e2605a,#c73e36);color:#fff;border-color:transparent}
+.emergency-tab:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+[data-emergency-panel][hidden]{display:none!important}
+.ambulance-intro{color:var(--muted);margin:0 0 18px}
+.ambulance-group-title{color:var(--navy);font-size:1.05rem;margin:22px 0 10px}
+.ambulance-group-title:first-of-type{margin-top:0}
+.ambulance-list{display:flex;flex-direction:column;gap:10px}
+.ambulance-item{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:16px;padding:13px 18px;background:#fbfdfd}
+.ambulance-item strong{display:block;color:var(--navy)}
+.ambulance-item small{display:block;color:var(--muted)}
+.ambulance-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.ambulance-source{font-size:.85rem}
+
 /* forms / wizard */
 .wizard{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:26px;margin-top:8px}
 .wizard h2{color:var(--navy);margin:0 0 6px;font-size:1.25rem}
