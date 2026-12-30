@@ -654,3 +654,16 @@ body{line-height:1.7}
   .action-btn{min-height:108px}
   .home-lead{font-size:.93rem}
 }
+/* ===== v1.6 header logo breathing motion (31 Dec 2026, Osama request C165245-T75.M1) =====
+   The sticky header logo gets the same v1.4 motion as the hero logo: the
+   green inhale glow inside the lungs (inhaleGlow) plus the lung expansion
+   (breathe), reusing the keyframes above. The mark keeps the v1.5 header
+   sizes (44px desktop, 40px mobile) and is clipped to the same circle, so
+   the header layout does not move. The white logo asset is unaltered. */
+.brand-logo-mark{position:relative;flex:0 0 auto;width:44px;height:44px;border-radius:50%;overflow:hidden;isolation:isolate}
+.brand .brand-logo-base{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;border-radius:50%;border:2px solid var(--teal)}
+.brand .brand-logo-glow{position:absolute;z-index:2;inset-inline-start:27%;top:10.5%;width:46%;pointer-events:none;transform-origin:50% 55%;animation:inhaleGlow 4.2s ease-in-out infinite}
+.brand .brand-logo-glow::before{content:"";display:block;width:100%;height:0;padding-top:84.8%;border-radius:50%;background:radial-gradient(ellipse 43% 52% at 25% 55%,rgba(11,179,163,.48) 0%,rgba(11,179,163,.28) 42%,rgba(11,179,163,0) 100%),radial-gradient(ellipse 43% 52% at 75% 55%,rgba(11,179,163,.48) 0%,rgba(11,179,163,.28) 42%,rgba(11,179,163,0) 100%)}
+.brand .brand-logo-lungs{position:absolute;z-index:3;inset-inline-start:27%;top:10.5%;width:46%;height:auto;border:0;border-radius:0;object-fit:contain;transform-origin:50% 55%;animation:breathe 4.2s ease-in-out infinite}
+@media(max-width:768px){.brand-logo-mark{width:40px;height:40px}}
+@media (prefers-reduced-motion:reduce){.brand .brand-logo-glow,.brand .brand-logo-lungs{animation:none}.brand .brand-logo-glow{display:none}}
