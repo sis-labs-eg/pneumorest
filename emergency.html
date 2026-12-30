@@ -4,10 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>طوارئ | Pneumorest</title>
-<meta name="description" content="لو الحالة طارئة: أرقام وزارة الصحة والسكان والإسعاف، وشركات إسعاف خاصة بمناطق تغطيتها، وإيه تعمل قبل ما الإسعاف يوصل.">
+<meta name="description" content="لو الحالة طارئة: أرقام وزارة الصحة والسكان والإسعاف، وشركات إسعاف خاصة في صفحة منفصلة، وإيه تعمل قبل ما الإسعاف يوصل.">
 <link rel="icon" href="assets/logo-white.png">
 <link rel="stylesheet" href="css/style.css">
-<noscript><style>[data-emergency-panel][hidden]{display:block!important}.emergency-tabs{display:none}</style></noscript>
 </head>
 <body>
 <header class="site-header">
@@ -33,13 +32,7 @@
     <p class="lead-dark">الأرقام دي بتوصل مباشرة لخدمات وزارة الصحة والسكان. لو فيه خطر على الحياة، اتصل بالإسعاف الأول.</p>
 
     <section class="emergency-box" aria-labelledby="emgNums">
-      <h2 id="emgNums">اتصل بالإسعاف — دوس على الرقم للاتصال</h2>
-      <div class="emergency-tabs" role="tablist" aria-label="اختر نوع خدمة الإسعاف">
-        <button type="button" class="emergency-tab is-active" role="tab" id="tab-ministry" aria-selected="true" aria-controls="panel-ministry" data-emergency-tab="panel-ministry">أرقام الوزارة</button>
-        <button type="button" class="emergency-tab" role="tab" id="tab-private" aria-selected="false" aria-controls="panel-private" data-emergency-tab="panel-private" tabindex="-1">شركات إسعاف خاصة</button>
-      </div>
-
-      <div id="panel-ministry" role="tabpanel" aria-labelledby="tab-ministry" data-emergency-panel>
+      <h2 id="emgNums">أرقام وزارة الصحة والسكان — دوس على الرقم للاتصال</h2>
       <div class="emergency-nums">
         <a class="emergency-num primary" href="tel:123">
           <span class="num-badge" dir="ltr">123</span>
@@ -58,38 +51,7 @@
           <span><strong>التأمين الصحي والشكاوى</strong></span>
         </a>
       </div>
-      <p class="muted-note">لو فيه خطر على الحياة اتصل بـ123 الأول، ومتستناش شركات خاصة.</p>
-      </div>
-
-      <div id="panel-private" role="tabpanel" aria-labelledby="tab-private" data-emergency-panel hidden>
-        <p class="ambulance-intro">شركات إسعاف خاصة موجودة على تطبيق ICU Bed، مرتّبة حسب منطقة التغطية. اختر الشركة اللي منطقتها أقرب لحالتك.</p>
-
-        <h3 class="ambulance-group-title">القاهرة والجيزة وما حولها</h3>
-        <div class="ambulance-list">
-          <div class="ambulance-item"><span><strong>Cairo Ambulance</strong><small>القاهرة والجيزة، والسفر لجميع المحافظات</small></span></div>
-          <div class="ambulance-item"><span><strong>كيور موف للخدمات الطبية والاسعاف الخاص</strong><small>القاهرة والجيزة والمدن الجديدة</small></span></div>
-          <div class="ambulance-item"><span><strong>Fahd care</strong><small>القاهرة والجيزة والمحافظات</small></span></div>
-          <div class="ambulance-item"><span><strong>Healix care</strong><small>القاهرة والجيزة</small></span></div>
-          <div class="ambulance-item"><span><strong>نيو أمبيولانسي إسعاف مصر الخاص</strong><small>القاهرة والجيزة والقليوبية وكفر الشيخ وطنطا</small></span></div>
-          <div class="ambulance-item"><span><strong>اورفيدا للخدمات الطبية</strong><small>القاهرة الكبرى والجيزة</small></span></div>
-          <div class="ambulance-item"><span><strong>شهاب كير</strong><small>القاهرة والجيزة</small></span></div>
-          <div class="ambulance-item"><span><strong>ترياج</strong><small>القاهرة والجيزة</small></span></div>
-        </div>
-
-        <h3 class="ambulance-group-title">الدلتا</h3>
-        <div class="ambulance-list">
-          <div class="ambulance-item"><span><strong>شركة النور الإسعاف الخاص</strong><small>الدقهلية، المنصورة واجوارها</small></span></div>
-          <div class="ambulance-item"><span><strong>مكتب النور</strong><small>الدقهلية، المنصورة</small></span></div>
-          <div class="ambulance-item"><span><strong>إسعاف العياشي</strong><small>الغربية، طنطا</small></span></div>
-        </div>
-
-        <p class="muted-note">أرقام التواصل المباشرة وأسعار ومواعيد وصول كل شركة لسه مش منشورة هنا — بنضيفها بعد التأكد من كل شركة من مصدرها. لو محتاج مساعدة توصل لشركة في منطقتك، تواصل مع فريق Pneumorest:</p>
-        <div class="ambulance-actions">
-          <a class="btn btn-small" href="tel:+201557899909">اتصل بينا 01557899909</a>
-          <a class="btn btn-small btn-ghost-dark" href="https://wa.me/201557899909?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D9%85%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9%20%D9%84%D9%84%D9%88%D8%B5%D9%88%D9%84%20%D9%84%D8%B4%D8%B1%D9%83%D8%A9%20%D8%A5%D8%B3%D8%B9%D8%A7%D9%81%20%D9%82%D8%B1%D9%8A%D8%A8%D8%A9%20%D9%85%D9%86%D9%8A." target="_blank" rel="noopener">واتساب الفريق</a>
-        </div>
-        <p class="muted-note ambulance-source">أسماء الشركات ومناطق تغطيتها من بيانات تطبيق ICU Bed الموثقة يوم 29 ديسمبر 2026.</p>
-      </div>
+      <a class="btn private-amb-btn" href="private-ambulance.html">شركات إسعاف خاصة</a>
     </section>
 
     <section aria-labelledby="emgBefore">

@@ -122,37 +122,3 @@ if (menuBtn && mainNav) {
     });
   });
 }
-
-// ---- Emergency tabs (ministry numbers / private ambulance companies) ----
-(function(){
-  const tabs = Array.from(document.querySelectorAll('[data-emergency-tab]'));
-  if (!tabs.length) return;
-  const panels = Array.from(document.querySelectorAll('[data-emergency-panel]'));
-  function activate(tab, focus){
-    tabs.forEach(function(t){
-      const active = t === tab;
-      t.classList.toggle('is-active', active);
-      t.setAttribute('aria-selected', active ? 'true' : 'false');
-      t.tabIndex = active ? 0 : -1;
-    });
-    panels.forEach(function(panel){
-      panel.hidden = panel.id !== tab.getAttribute('data-emergency-tab');
-    });
-    if (focus) tab.focus();
-  }
-  tabs.forEach(function(tab, i){
-    tab.addEventListener('click', function(){ activate(tab, false); });
-    tab.addEventListener('keydown', function(e){
-      let next = null;
-      if (e.key === 'ArrowLeft') next = tabs[(i + 1) % tabs.length];
-      if (e.key === 'ArrowRight') next = tabs[(i - 1 + tabs.length) % tabs.length];
-      if (e.key === 'Home') next = tabs[0];
-      if (e.key === 'End') next = tabs[tabs.length - 1];
-      if (next) { e.preventDefault(); activate(next, true); }
-    });
-  });
-  if (location.hash === '#private-ambulance') {
-    const priv = tabs.find(function(t){ return t.getAttribute('data-emergency-tab') === 'panel-private'; });
-    if (priv) activate(priv, false);
-  }
-})();
