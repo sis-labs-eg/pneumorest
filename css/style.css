@@ -475,3 +475,8 @@ fieldset.field{min-width:0}
   .home-footer-links .footer-sep{display:none}
   .home-footer .muted{font-size:.68rem;line-height:1.35;white-space:nowrap}
 }
+@media(max-width:768px){
+  .home-footer-links>a,.home-footer-links>span:not(.footer-sep){flex:0 0 auto;white-space:nowrap}
+  .home-footer-links>span:not(.footer-sep){flex-wrap:nowrap;gap:4px}
+  .home-footer-links>span:not(.footer-sep) [dir="ltr"]{display:inline-block;white-space:nowrap}
+}
