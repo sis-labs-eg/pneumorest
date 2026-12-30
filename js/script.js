@@ -38,6 +38,12 @@ function openEmail(subject, body){
   const url = 'mailto:' + SIS_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   window.location.href = url;
 }
+function saveRequestFirst(kind){
+  if (typeof window.savePneumorestRequest === 'function') {
+    return Promise.resolve(window.savePneumorestRequest(kind)).catch(function(){ return { ok: false }; });
+  }
+  return Promise.resolve({ ok: false, skipped: true });
+}
 function lines(pairs){
   return pairs.filter(function(p){ return p[1] !== undefined && p[1] !== null && String(p[1]).trim() !== ''; })
     .map(function(p){ return p[0] + p[1]; }).join('\n');
@@ -121,12 +127,14 @@ if (serviceForm) {
     hideError(errEl); return true;
   }
 
-  document.getElementById('sendWhatsApp').addEventListener('click', function(){
+  document.getElementById('sendWhatsApp').addEventListener('click', async function(){
     if (!validate()) return;
+    await saveRequestFirst('service');
     openWhatsApp(buildMessage());
   });
-  document.getElementById('sendEmail').addEventListener('click', function(){
+  document.getElementById('sendEmail').addEventListener('click', async function(){
     if (!validate()) return;
+    await saveRequestFirst('service');
     openEmail('طلب خدمة رعاية تنفسية — ' + (fieldVal(serviceForm,'patient_name') || 'Pneumorest'), buildMessage());
   });
 
@@ -162,12 +170,14 @@ if (deviceForm) {
     if (!fieldVal(deviceForm,'phone')) { showError(errEl, 'اكتب رقم موبايل للتواصل عشان نأكد التوافر والسعر.'); return false; }
     hideError(errEl); return true;
   }
-  document.getElementById('deviceWhatsApp').addEventListener('click', function(){
+  document.getElementById('deviceWhatsApp').addEventListener('click', async function(){
     if (!validate()) return;
+    await saveRequestFirst('device');
     openWhatsApp(buildMessage());
   });
-  document.getElementById('deviceEmail').addEventListener('click', function(){
+  document.getElementById('deviceEmail').addEventListener('click', async function(){
     if (!validate()) return;
+    await saveRequestFirst('device');
     openEmail('طلب جهاز من Pneumorest — ' + (fieldVal(deviceForm,'contact_name') || ''), buildMessage());
   });
 }

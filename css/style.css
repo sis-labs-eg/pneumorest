@@ -278,7 +278,7 @@ a{color:var(--teal-dark)}
 .field{display:block;margin-bottom:18px}
 .field>span,.field legend{font-weight:800;color:var(--navy);display:block;margin-bottom:7px}
 .field legend{padding:0}
-.field input[type=text],.field input[type=number],.field input[type=tel],.field input[type=email],.field input[type=date],.field input[type=datetime-local],.field select,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font-family:inherit;font-size:1rem;color:var(--ink);background:#fbfdfd}
+.field input[type=text],.field input[type=password],.field input[type=number],.field input[type=tel],.field input[type=email],.field input[type=date],.field input[type=datetime-local],.field select,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font-family:inherit;font-size:1rem;color:var(--ink);background:#fbfdfd}
 .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
 .field-hint{color:var(--muted);font-size:.92rem;margin:0 0 14px}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -394,3 +394,43 @@ a{color:var(--teal-dark)}
 .device-icon{width:46px;height:46px;flex-basis:46px}
 .device-icon svg{width:27px;height:27px}
 }
+
+/* requests -> Supabase notice + save button (js/orders.js) */
+.db-save-btn{background:var(--teal-dark);color:#fff;width:100%;margin:0 0 12px}
+.db-notice{border-radius:12px;padding:12px 14px;font-weight:700;line-height:1.6;margin:0 0 12px}
+.db-notice[data-state="success"]{background:#e7f6f0;color:#075e54;border:1px solid #9fd8c8}
+.db-notice[data-state="error"]{background:#fdf0ec;color:#8a3324;border:1px solid #f0b8a6}
+.db-notice[data-state="busy"]{background:#eef4fa;color:var(--navy);border:1px solid #bfd4e6}
+
+/* team-only orders page (team-orders.html, not linked publicly) */
+.team-brandbar{background:#fff;border-bottom:1px solid #dfeaf0}
+.team-brandbar-in{display:flex;align-items:center;gap:12px;padding:12px 0;flex-wrap:wrap}
+.team-brand{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--navy)}
+.team-brand img{border-radius:50%}
+.team-brand small{color:var(--teal-dark);font-weight:700}
+.team-user{margin-inline-start:auto;color:var(--teal-dark);font-size:.92rem;font-weight:700}
+.team-actions-top{display:flex;gap:8px}
+.team-btn-small{padding:8px 14px;font-size:.9rem}
+.team-wrap{padding:26px 16px 64px;max-width:920px;margin-inline:auto}
+.team-card{background:#fff;border:1px solid #dfeaf0;border-radius:18px;padding:22px;max-width:520px;margin-inline:auto}
+.team-card h1{margin:0 0 8px;color:var(--navy);font-size:1.5rem}
+.team-login-btn{width:100%;margin-top:6px}
+.team-filters{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+.team-filters label{display:grid;gap:6px;font-weight:700;color:var(--navy)}
+.team-filters select{padding:9px 12px;border-radius:10px;border:1px solid #c8d8e2;background:#fff;font:inherit}
+.team-list{display:grid;gap:16px;margin-top:14px}
+.team-order{background:#fff;border:1px solid #dfeaf0;border-inline-start:5px solid var(--teal);border-radius:16px;padding:16px}
+.team-order-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px;color:var(--navy)}
+.team-status-select{padding:8px 10px;border-radius:10px;border:1px solid #c8d8e2;background:#f4faf8;font-weight:700;color:var(--navy);font:inherit}
+.team-fields{display:grid;gap:5px;margin-bottom:12px}
+.team-field-row{display:flex;gap:8px;flex-wrap:wrap}
+.team-field-label{font-weight:800;color:var(--navy);min-width:132px}
+.team-field-value{color:#39566b;overflow-wrap:anywhere}
+.team-order-foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}
+.team-save-btn{background:var(--navy);color:#fff}
+.team-saved{color:var(--teal-dark);font-weight:700}
+
+/* hidden-state fixes for the team page controls */
+#refreshBtn[hidden],#logoutBtn[hidden],#teamUser[hidden]{display:none!important}
+.team-card .field input{width:100%}
+.team-card button:disabled{opacity:.55}

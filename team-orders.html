@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>طلبات الفريق | Pneumorest</title>
+<link rel="icon" href="assets/logo-white.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="team-brandbar">
+  <div class="container team-brandbar-in">
+    <span class="team-brand"><img src="assets/logo-white.png" alt="" width="34" height="34"> Pneumorest <small>طلبات الفريق</small></span>
+    <span class="team-user" id="teamUser" hidden></span>
+    <span class="team-actions-top">
+      <button type="button" class="btn btn-ghost-dark team-btn-small" id="refreshBtn" hidden>تحديث</button>
+      <button type="button" class="btn btn-ghost-dark team-btn-small" id="logoutBtn" hidden>تسجيل خروج</button>
+    </span>
+  </div>
+</header>
+
+<main class="container team-wrap">
+  <section class="team-card" id="loginCard">
+    <h1>دخول الفريق</h1>
+    <p class="muted">الصفحة دي للفريق بس لمتابعة طلبات الخدمة والأجهزة. سجل دخول بإيميل وباسورد الفريق.</p>
+    <form id="teamLoginForm" novalidate>
+      <label class="field">
+        <span>الإيميل</span>
+        <input type="email" name="email" autocomplete="username" required dir="ltr">
+      </label>
+      <label class="field">
+        <span>كلمة المرور</span>
+        <input type="password" name="password" autocomplete="current-password" required dir="ltr">
+      </label>
+      <p class="form-error" id="loginError" hidden></p>
+      <button type="submit" class="btn team-login-btn" id="loginBtn">دخول</button>
+    </form>
+    <p class="field-hint" id="configHint" hidden>تسجيل الطلبات في قاعدة البيانات لسه بيتم تجهيزه — الطلبات الحالية بتوصل عن طريق واتساب/الإيميل.</p>
+  </section>
+
+  <section id="ordersCard" hidden>
+    <div class="team-filters">
+      <label>النوع
+        <select id="kindFilter">
+          <option value="">الكل</option>
+          <option value="service">طلب خدمة</option>
+          <option value="device">طلب جهاز</option>
+        </select>
+      </label>
+      <label>الحالة
+        <select id="statusFilter">
+          <option value="">كل الحالات</option>
+          <option value="new">جديد</option>
+          <option value="contacted">تم التواصل</option>
+          <option value="in_progress">قيد التنفيذ</option>
+          <option value="waiting">في الانتظار</option>
+          <option value="done">منتهي</option>
+          <option value="cancelled">ملغي</option>
+        </select>
+      </label>
+    </div>
+    <p class="field-hint" id="ordersNotice" role="status"></p>
+    <div id="ordersList" class="team-list"></div>
+  </section>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/team-orders.js"></script>
+</body>
+</html>
