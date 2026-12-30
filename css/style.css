@@ -667,3 +667,10 @@ body{line-height:1.7}
 .brand .brand-logo-lungs{position:absolute;z-index:3;inset-inline-start:27%;top:10.5%;width:46%;height:auto;border:0;border-radius:0;object-fit:contain;transform-origin:50% 55%;animation:breathe 4.2s ease-in-out infinite}
 @media(max-width:768px){.brand-logo-mark{width:40px;height:40px}}
 @media (prefers-reduced-motion:reduce){.brand .brand-logo-glow,.brand .brand-logo-lungs{animation:none}.brand .brand-logo-glow{display:none}}
+/* ===== v1.7 split wordmark colour (31 Dec 2026, Osama request C165245-T77.M1) =====
+   "Pneumo" keeps the navy brand colour; "rest" gets the site teal-dark so the
+   wordmark reads as Pneumo + rest (rest for the lungs). Applies to the textual
+   wordmark in the sticky header, the team heading and the team brand bar.
+   The logo image asset, the RESPIRATORY THERAPY line, the v1.4/v1.6 breathing
+   motion and the v1.5 spacing are unchanged. */
+.brand-text strong .rest,.team-brand .rest,h1 .rest{color:var(--teal-dark)}
