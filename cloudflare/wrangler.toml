@@ -6,6 +6,8 @@ preview_urls = false
 
 [vars]
 TEAM_EMAILS = "sis.support.eg@gmail.com"
+NOTIFY_TO_EMAIL = "sis.support.eg@gmail.com"
+NOTIFY_FROM_EMAIL = "Pneumorest <onboarding@resend.dev>"
 
 [[d1_databases]]
 binding = "DB"

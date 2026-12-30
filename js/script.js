@@ -2,8 +2,6 @@
 const yearEl = document.getElementById('year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-const WA_NUMBER = '201557899909';
-const SIS_EMAIL = 'sis.support.eg@gmail.com';
 
 // ---- Contact modal ----
 const contactModal = document.getElementById('contactModal');
@@ -30,25 +28,6 @@ function showError(el, msg){
   el.scrollIntoView({behavior:'smooth', block:'center'});
 }
 function hideError(el){ if(el) el.hidden = true; }
-function openWhatsApp(text){
-  const url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text);
-  window.open(url, '_blank', 'noopener');
-}
-function openEmail(subject, body){
-  const url = 'mailto:' + SIS_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-  window.location.href = url;
-}
-function saveRequestFirst(kind){
-  if (typeof window.savePneumorestRequest === 'function') {
-    return Promise.resolve(window.savePneumorestRequest(kind)).catch(function(){ return { ok: false }; });
-  }
-  return Promise.resolve({ ok: false, skipped: true });
-}
-function lines(pairs){
-  return pairs.filter(function(p){ return p[1] !== undefined && p[1] !== null && String(p[1]).trim() !== ''; })
-    .map(function(p){ return p[0] + p[1]; }).join('\n');
-}
-
 // ---- Service request wizard ----
 const serviceForm = document.getElementById('serviceForm');
 if (serviceForm) {
@@ -86,40 +65,6 @@ if (serviceForm) {
     });
   });
 
-  function timingText(){
-    if (specificRadio && specificRadio.checked) {
-      const d = fieldVal(serviceForm, 'specific_date');
-      return 'في معاد محدد بتنسيق مسبق مع الفريق' + (d ? ' (' + d.replace('T',' ') + ')' : '');
-    }
-    const r = serviceForm.querySelector('input[name="timing"]:checked');
-    return r ? r.value : '';
-  }
-
-  function buildMessage(){
-    const services = checkedValues(serviceForm, 'service');
-    const problems = checkedValues(serviceForm, 'problem');
-    const waSame = serviceForm.querySelector('input[name="whatsapp_same"]');
-    const body = lines([
-      ['طلب خدمة رعاية تنفسية — Pneumorest\n\n', ''],
-      ['الخدمات المطلوبة: ', services.join('، ')],
-      ['اسم المريض: ', fieldVal(serviceForm,'patient_name')],
-      ['السن: ', fieldVal(serviceForm,'age') ? fieldVal(serviceForm,'age') + ' سنة' : ''],
-      ['المشاكل الصحية: ', problems.join('، ')],
-      ['التاريخ المرضي: ', fieldVal(serviceForm,'history')],
-      ['موعد الخدمة المطلوب: ', timingText()],
-      ['ملاحظات الموعد: ', fieldVal(serviceForm,'timing_notes')],
-      ['\nبيانات التواصل:\n', ''],
-      ['المحافظة / المنطقة: ', fieldVal(serviceForm,'area')],
-      ['العنوان: ', fieldVal(serviceForm,'address')],
-      ['الاسم للتواصل: ', fieldVal(serviceForm,'contact_name')],
-      ['الموبايل: ', fieldVal(serviceForm,'phone')],
-      ['عليه واتساب: ', waSame && waSame.checked ? 'نعم، نفس الرقم' : ''],
-      ['الإيميل: ', fieldVal(serviceForm,'email')],
-      ['ملاحظات إضافية: ', fieldVal(serviceForm,'notes')]
-    ]);
-    return body;
-  }
-
   function validate(){
     const services = checkedValues(serviceForm, 'service');
     if (!services.length) { current = 0; render(); showError(errEl, 'اختار خدمة واحدة على الأقل من تاب الخدمات.'); return false; }
@@ -127,16 +72,8 @@ if (serviceForm) {
     hideError(errEl); return true;
   }
 
-  document.getElementById('sendWhatsApp').addEventListener('click', async function(){
-    if (!validate()) return;
-    await saveRequestFirst('service');
-    openWhatsApp(buildMessage());
-  });
-  document.getElementById('sendEmail').addEventListener('click', async function(){
-    if (!validate()) return;
-    await saveRequestFirst('service');
-    openEmail('طلب خدمة رعاية تنفسية — ' + (fieldVal(serviceForm,'patient_name') || 'Pneumorest'), buildMessage());
-  });
+  window.PneumorestValidate = window.PneumorestValidate || {};
+  window.PneumorestValidate.service = validate;
 
   render();
 }
@@ -145,41 +82,14 @@ if (serviceForm) {
 const deviceForm = document.getElementById('deviceForm');
 if (deviceForm) {
   const errEl = document.getElementById('deviceError');
-  function buildMessage(){
-    const types = checkedValues(deviceForm, 'device_type');
-    const purposeEl = deviceForm.querySelector('input[name="purpose"]:checked');
-    const body = lines([
-      ['طلب جهاز — Pneumorest\n\n', ''],
-      ['الغرض: ', purposeEl ? purposeEl.value : ''],
-      ['نوع الجهاز: ', types.join('، ')],
-      ['الموديل المطلوب: ', fieldVal(deviceForm,'model')],
-      ['مدة الاحتياج المتوقعة: ', fieldVal(deviceForm,'duration')],
-      ['وصفة / إعدادات الطبيب: ', fieldVal(deviceForm,'prescription')],
-      ['محتاجه إمتى؟ ', fieldVal(deviceForm,'needed_date')],
-      ['المحافظة / المنطقة: ', fieldVal(deviceForm,'area')],
-      ['العنوان: ', fieldVal(deviceForm,'address')],
-      ['الاسم للتواصل: ', fieldVal(deviceForm,'contact_name')],
-      ['الموبايل: ', fieldVal(deviceForm,'phone')],
-      ['تفاصيل إضافية: ', fieldVal(deviceForm,'notes')]
-    ]);
-    return body;
-  }
   function validate(){
     const types = checkedValues(deviceForm, 'device_type');
     if (!types.length) { showError(errEl, 'اختار نوع الجهاز المطلوب — أو «غير متأكد — محتاج استشارة».'); return false; }
     if (!fieldVal(deviceForm,'phone')) { showError(errEl, 'اكتب رقم موبايل للتواصل عشان نأكد التوافر والسعر.'); return false; }
     hideError(errEl); return true;
   }
-  document.getElementById('deviceWhatsApp').addEventListener('click', async function(){
-    if (!validate()) return;
-    await saveRequestFirst('device');
-    openWhatsApp(buildMessage());
-  });
-  document.getElementById('deviceEmail').addEventListener('click', async function(){
-    if (!validate()) return;
-    await saveRequestFirst('device');
-    openEmail('طلب جهاز من Pneumorest — ' + (fieldVal(deviceForm,'contact_name') || ''), buildMessage());
-  });
+  window.PneumorestValidate = window.PneumorestValidate || {};
+  window.PneumorestValidate.device = validate;
 }
 
 // ---- Reveal on scroll (guarded; kept for any .reveal content) ----

@@ -3,8 +3,9 @@
 // insert-only endpoint (validated server-side; see cloudflare/src/index.js).
 // Reading/updating orders requires team auth (see team-orders.html).
 // No server secret is used here: only the public Worker URL from config.js.
-// WhatsApp/email remain as an optional patient notification/copy path;
-// when the Worker is not configured, behaviour is unchanged.
+// The single «أطلب الآن» button in each form POSTs once (double-submit
+// guarded, validated first); the Worker notifies the team after a
+// successful save. No WhatsApp/email buttons remain in the forms.
 (function () {
   'use strict';
 
@@ -114,17 +115,41 @@
     return n;
   }
 
-  var lastSaved = {};
+  var inFlight = {};
+  var completed = {};
+
+  function orderBtn(kind) {
+    return document.getElementById(kind === 'service' ? 'dbSaveService' : 'dbSaveDevice');
+  }
+  function setBtnBusy(kind) {
+    var btn = orderBtn(kind);
+    if (btn) { btn.disabled = true; btn.textContent = 'جاري إرسال الطلب…'; }
+  }
+  function setBtnRestored(kind) {
+    var btn = orderBtn(kind);
+    if (btn) { btn.disabled = false; btn.textContent = 'أطلب الآن'; }
+  }
+  function setBtnDone(kind) {
+    var btn = orderBtn(kind);
+    if (btn) { btn.disabled = true; btn.textContent = 'تم إرسال الطلب ✓'; }
+  }
+
   async function savePneumorestRequest(kind) {
     var c = cfg();
     if (!c) return { ok: false, skipped: true };
     var form = document.getElementById(kind === 'service' ? 'serviceForm' : 'deviceForm');
     if (!form) return { ok: false, skipped: true };
+    if (completed[kind]) return completed[kind];
+    if (inFlight[kind]) return { ok: false, pending: true };
+    var validators = window.PneumorestValidate || {};
+    if (typeof validators[kind] === 'function' && !validators[kind]()) {
+      return { ok: false, invalid: true };
+    }
     var payload;
     try { payload = buildPayload(form, kind); } catch (e) { return { ok: false, error: e }; }
-    var signature = JSON.stringify(payload);
-    if (lastSaved[kind] && lastSaved[kind].signature === signature) return lastSaved[kind].result;
-    showNotice(form, 'جاري تسجيل الطلب في النظام…', 'busy');
+    inFlight[kind] = true;
+    setBtnBusy(kind);
+    showNotice(form, 'جاري إرسال الطلب…', 'busy');
     try {
       payload._hp = '';
       var res = await fetch(c.url + '/api/orders', {
@@ -135,37 +160,31 @@
       if (!res.ok) throw new Error('HTTP ' + res.status);
       var data = await res.json().catch(function () { return {}; });
       var result = { ok: true, id: data && data.id ? data.id : null };
-      lastSaved[kind] = { signature: signature, result: result };
-      showNotice(form, 'تمام، طلبك اتسجل عندنا في النظام' +
+      completed[kind] = result;
+      setBtnDone(kind);
+      showNotice(form, 'تمام، طلبك اتسجل عندنا ووصل الفريق' +
         (result.id ? ' (رقم الطلب: ' + String(result.id).slice(0, 8) + ')' : '') +
-        '. الفريق هيتواصل معاك، وإرسال واتساب أو الإيميل اختياري بعد التسجيل لو حابب تبعت نسخة.', 'success');
+        '. الفريق هيتواصل معاك على رقم الموبايل اللي كتبته لمتابعة التنفيذ.', 'success');
       return result;
     } catch (e) {
-      showNotice(form, 'معذرة، تعذّر التسجيل المباشر دلوقتي. تقدر تبعت الطلب بزر واتساب أو الإيميل اللي تحت وهيوصلنا بردو.', 'error');
+      showNotice(form, 'معذرة، تعذّر إرسال الطلب دلوقتي — الطلب متسجلش. راجع البيانات وحاول تاني، ولو المشكلة مستمرة تواصل مع الفريق من زرار «تواصل مع الفريق».', 'error');
+      setBtnRestored(kind);
       return { ok: false, error: e };
+    } finally {
+      inFlight[kind] = false;
     }
   }
 
-  function enhanceForm(form, kind, btnId) {
+  function enhanceForm(form, kind) {
     if (!form || !isConfigured()) return;
-    var actions = form.querySelector('.send-actions');
-    if (!actions || !actions.parentNode) return;
-    if (!form.querySelector('.db-save-btn')) {
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'btn db-save-btn';
-      btn.id = btnId;
-      btn.textContent = 'تسجيل الطلب في النظام';
+    var btn = form.querySelector('.db-save-btn');
+    if (btn) {
       btn.addEventListener('click', function () { savePneumorestRequest(kind); });
-      actions.parentNode.insertBefore(btn, actions);
     }
-    form.querySelectorAll('.field-hint').forEach(function (h) {
-      h.textContent = 'طلبك هيتسجل عندنا مباشرة في النظام أول ما تدوس «تسجيل الطلب». إرسال واتساب أو الإيميل اختياري بعد التسجيل لو حابب تبعت نسخة.';
-    });
   }
   function init() {
-    enhanceForm(document.getElementById('serviceForm'), 'service', 'dbSaveService');
-    enhanceForm(document.getElementById('deviceForm'), 'device', 'dbSaveDevice');
+    enhanceForm(document.getElementById('serviceForm'), 'service');
+    enhanceForm(document.getElementById('deviceForm'), 'device');
   }
 
   window.savePneumorestRequest = savePneumorestRequest;

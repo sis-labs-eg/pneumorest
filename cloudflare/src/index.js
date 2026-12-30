@@ -1,6 +1,11 @@
 // Pneumorest requests Worker (Cloudflare Workers + D1).
 //
 // Public:  POST /api/orders        insert-only, validated. No reads.
+// After a successful insert only, the Worker (not the front-end) sends a
+// team notification with the order summary: email via Resend when the
+// RESEND_API_KEY secret is set, and WhatsApp via the official WhatsApp
+// Cloud API when its secrets are set. Providers are dormant until
+// configured; notification failure never undoes the saved order.
 // Team:    GET  /api/admin/orders  list latest requests (auth required)
 //          PATCH /api/admin/orders/:id  update status + follow-up notes
 //          GET  /api/admin/me      auth check
@@ -150,7 +155,120 @@ async function handleInsert(req, env) {
     row.specific_date, row.timing_notes, row.whatsapp_same, row.purpose, row.device_types,
     row.model, row.duration, row.prescription, row.needed_date, details
   ).run();
-  return json(req, 201, { ok: true, id });
+  const summary = orderSummary({ id, kind, ...row }, now);
+  const notified = {
+    email: await notifyEmail(env, summary),
+    whatsapp: await notifyWhatsApp(env, summary),
+  };
+  return json(req, 201, { ok: true, id, notified });
+}
+
+function listText(v) {
+  try {
+    const a = JSON.parse(v || '[]');
+    return Array.isArray(a) ? a.filter(Boolean).join('، ') : '';
+  } catch { return ''; }
+}
+function orderSummary(row, now) {
+  const title = row.kind === 'device'
+    ? 'طلب جهاز جديد — Pneumorest'
+    : 'طلب خدمة رعاية تنفسية جديد — Pneumorest';
+  const lines = [title, ''];
+  const add = (label, value) => {
+    const v = value === null || value === undefined ? '' : String(value).trim();
+    if (v) lines.push(label + ': ' + v);
+  };
+  add('رقم الطلب', row.id);
+  add('وقت الطلب (UTC)', now);
+  if (row.kind === 'device') {
+    add('الغرض', row.purpose);
+    add('نوع الجهاز', listText(row.device_types));
+    add('الموديل المطلوب', row.model);
+    add('مدة الاحتياج المتوقعة', row.duration);
+    add('وصفة / إعدادات الطبيب', row.prescription);
+    add('محتاجه إمتى', row.needed_date);
+  } else {
+    add('الخدمات المطلوبة', listText(row.services));
+    add('اسم المريض', row.patient_name);
+    add('السن', row.age === null || row.age === undefined ? '' : row.age + ' سنة');
+    add('المشاكل الصحية', listText(row.problems));
+    add('التاريخ المرضي', row.medical_history);
+    add('الموعد المطلوب', row.timing);
+    add('تاريخ الموعد المحدد', row.specific_date);
+    add('ملاحظات الموعد', row.timing_notes);
+    add('الموبايل عليه واتساب', row.whatsapp_same ? 'نعم، نفس الرقم' : '');
+  }
+  lines.push('', 'بيانات التواصل:');
+  add('الاسم للتواصل', row.contact_name);
+  add('الموبايل', row.phone);
+  add('الإيميل', row.email);
+  add('المحافظة / المنطقة', row.area);
+  add('العنوان', row.address);
+  add('ملاحظات إضافية', row.notes);
+  return { title, text: lines.join('\n') };
+}
+
+async function notifyEmail(env, summary) {
+  if (!env.RESEND_API_KEY) return 'not_configured';
+  try {
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        'Authorization': 'Bearer ' + String(env.RESEND_API_KEY),
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        from: String(env.NOTIFY_FROM_EMAIL || 'Pneumorest <onboarding@resend.dev>'),
+        to: [String(env.NOTIFY_TO_EMAIL || 'sis.support.eg@gmail.com')],
+        subject: summary.title,
+        text: summary.text,
+      }),
+    });
+    if (!res.ok) console.log('notify email failed status=' + res.status);
+    return res.ok ? 'sent' : 'failed';
+  } catch (e) {
+    console.log('notify email error ' + (e && e.message ? e.message : 'unknown'));
+    return 'failed';
+  }
+}
+
+async function notifyWhatsApp(env, summary) {
+  if (!env.WHATSAPP_TOKEN || !env.WHATSAPP_PHONE_NUMBER_ID) return 'not_configured';
+  const to = String(env.WHATSAPP_TO || '201557899909').replace(/\D/g, '');
+  let payload;
+  if (env.WHATSAPP_TEMPLATE_NAME) {
+    payload = {
+      messaging_product: 'whatsapp', to, type: 'template',
+      template: {
+        name: String(env.WHATSAPP_TEMPLATE_NAME),
+        language: { code: String(env.WHATSAPP_TEMPLATE_LANG || 'ar') },
+        components: [{ type: 'body', parameters: [{ type: 'text', text: summary.text.slice(0, 900) }] }],
+      },
+    };
+  } else {
+    payload = {
+      messaging_product: 'whatsapp', to, type: 'text',
+      text: { body: summary.text.slice(0, 4000) },
+    };
+  }
+  try {
+    const res = await fetch(
+      'https://graph.facebook.com/v21.0/' + encodeURIComponent(String(env.WHATSAPP_PHONE_NUMBER_ID)) + '/messages',
+      {
+        method: 'POST',
+        headers: {
+          'Authorization': 'Bearer ' + String(env.WHATSAPP_TOKEN),
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(payload),
+      }
+    );
+    if (!res.ok) console.log('notify whatsapp failed status=' + res.status);
+    return res.ok ? 'sent' : 'failed';
+  } catch (e) {
+    console.log('notify whatsapp error ' + (e && e.message ? e.message : 'unknown'));
+    return 'failed';
+  }
 }
 
 function parseRow(r) {

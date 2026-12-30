@@ -49,3 +49,25 @@ npx wrangler d1 execute pneumorest-requests --remote --file=cloudflare/schema.sq
 npx wrangler deploy --config cloudflare/wrangler.toml
 # TEAM_ACCESS_TOKEN سر Worker:  npx wrangler secret put TEAM_ACCESS_TOKEN
 ```
+
+## إشعار الفريق بعد حفظ الطلب
+
+بعد حفظ طلب ناجح بس (مش عند فشل الحفظ ولا عند الطلبات الوهمية
+لحماية البوتس)، الـWorker نفسه بيبعت إشعار بملخص الطلب:
+
+- **إيميل (Resend — رسمي ومجاني):** لو السر `RESEND_API_KEY` مضبوط،
+  الـWorker يبعت من `NOTIFY_FROM_EMAIL` إلى `NOTIFY_TO_EMAIL`
+  (`sis.support.eg@gmail.com`). من غير المفتاح الرسالة بتتخطى بهدوء
+  وحالة الرد تبقى `not_configured`. ضبط المفتاح:
+  `npx wrangler secret put RESEND_API_KEY` — المفتاح سر Worker بس،
+  عمره ما يدخل الفرونت أو الريبو.
+- **واتساب (WhatsApp Cloud API الرسمي فقط):** لو الأسرار
+  `WHATSAPP_TOKEN` و`WHATSAPP_PHONE_NUMBER_ID` مضبوطة يبعت الـWorker
+  رسالة إلى `WHATSAPP_TO` (افتراضي رقم العمل 01557899909 بـ201).
+  التفعيل محتاج تطبيق Meta Business + ربط رقم على واتساب كلاود
+  واعتماد قالب (template) للرسائل اللي بره نافذة 24 ساعة — ده خطوة
+  تفعيل من حساب Meta، ومش بيتم بأي أتمتة غير رسمية لحساب شخصي.
+
+رد إنشاء الطلب بيرجع حالة الإشعار (`notified.email` /
+`notified.whatsapp`: `sent` أو `failed` أو `not_configured`) — فشل
+الإشعار عمره ما يلغي طلب اتحفظ في الداتابيز أصلًا.

@@ -447,3 +447,5 @@ a{color:var(--teal-dark)}
 #refreshBtn[hidden],#logoutBtn[hidden],#teamUser[hidden]{display:none!important}
 .team-card .field input{width:100%}
 .team-card button:disabled{opacity:.55}
+
+.db-save-btn:disabled{opacity:.65}
