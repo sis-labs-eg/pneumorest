@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محتاج جهاز | Pneumorest</title>
+<meta name="description" content="أجهزة رعاية تنفسية منزلية من Pneumorest: أجهزة BiPAP / CPAP ومكثفات أكسجين وأجهزة شفط للإيجار أو التأجير أو الشراء حسب التوافر.">
+<link rel="icon" href="assets/logo.jpg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="Pneumorest — الرئيسية">
+      <img src="assets/logo.jpg" alt="شعار Pneumorest" width="48" height="48">
+      <span class="brand-text"><strong dir="ltr">Pneumorest</strong><small dir="ltr">RESPIRATORY THERAPY</small></span>
+    </a>
+    <nav class="main-nav home-nav" aria-label="التنقل الرئيسي">
+      <a href="emergency.html" class="nav-emergency">طوارئ</a>
+      <a href="request-service.html">اطلب خدمة</a>
+      <a href="devices.html" class="is-current" aria-current="page">محتاج جهاز</a>
+      <button type="button" class="nav-contact-btn" data-open-contact>تواصل مع الفريق</button>
+    </nav>
+  </div>
+</header>
+
+<main class="subpage">
+  <div class="container narrow">
+    <p class="eyebrow">محتاج جهاز</p>
+    <h1>الأجهزة التنفسية المنزلية</h1>
+    <p class="lead-dark">اختار الغرض ونوع الجهاز واملأ التفاصيل، وهنأكد لك التوافر والسعر والموعد عند التواصل. الأسعار ومدد التأجير بتتحدد حسب النوع والتوافر — مفيش أسعار منشورة هنا قبل التأكيد.</p>
+
+    <div class="device-cards">
+      <article class="device-card">
+        <h3>أجهزة <span dir="ltr">BiPAP / CPAP</span></h3>
+        <p>أجهزة تنفس غير غازية للاستخدام المنزلي، مع الماسك والخراطيم والإعداد الأولي حسب خطة الطبيب.</p>
+      </article>
+      <article class="device-card">
+        <h3>مكثفات الأكسجين</h3>
+        <p>لتوفير أكسجين منزلي مستمر بمعدل التدفق الذي يحدده الطبيب المعالج.</p>
+      </article>
+      <article class="device-card">
+        <h3>أجهزة الشفط</h3>
+        <p>أجهزة شفط للإفرازات للاستخدام المنزلي، مع تعليم الأسرة طريقة الاستخدام الآمنة والتنظيف.</p>
+      </article>
+      <article class="device-card">
+        <h3>أسطوانات أكسجين وملحقات</h3>
+        <p>نوفّر الاحتياجات المصاحبة حسب الحالة والتوافر — الماسك، الخراطيم، والفلاتر.</p>
+      </article>
+    </div>
+
+    <form id="deviceForm" class="wizard" novalidate>
+      <fieldset class="field">
+        <legend>الغرض — إيجار ولا تأجير؟</legend>
+        <div class="radio-list">
+          <label class="radio-card"><input type="radio" name="purpose" value="إيجار" checked><span><strong>إيجار</strong><small>تأجير مؤقت حسب المدة المطلوبة</small></span></label>
+          <label class="radio-card"><input type="radio" name="purpose" value="تأجير"><span><strong>تأجير</strong><small>تأجير بمدة وشروط تُتفق عليها</small></span></label>
+          <label class="radio-card"><input type="radio" name="purpose" value="شراء"><span><strong>شراء</strong><small>تمليك الجهاز</small></span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="field">
+        <legend>نوع الجهاز <small>(اختيار من متعدد)</small></legend>
+        <div class="chip-grid">
+          <label class="chip"><input type="checkbox" name="device_type" value="جهاز BiPAP"> جهاز <span dir="ltr">BiPAP</span></label>
+          <label class="chip"><input type="checkbox" name="device_type" value="جهاز CPAP"> جهاز <span dir="ltr">CPAP</span></label>
+          <label class="chip"><input type="checkbox" name="device_type" value="مكثف أكسجين"> مكثف أكسجين</label>
+          <label class="chip"><input type="checkbox" name="device_type" value="جهاز شفط"> جهاز شفط</label>
+          <label class="chip"><input type="checkbox" name="device_type" value="أسطوانة أكسجين"> أسطوانة أكسجين</label>
+          <label class="chip"><input type="checkbox" name="device_type" value="ملحقات (ماسك / خراطيم / فلاتر)"> ملحقات</label>
+          <label class="chip"><input type="checkbox" name="device_type" value="غير متأكد — محتاج استشارة"> غير متأكد — محتاج استشارة</label>
+        </div>
+      </fieldset>
+
+      <div class="form-grid">
+        <label class="field">
+          <span>الموديل المطلوب <small>(لو معروف)</small></span>
+          <input type="text" name="model" placeholder="اسم الجهاز أو الموديل إن وُجد">
+        </label>
+        <label class="field">
+          <span>مدة الاحتياج المتوقعة</span>
+          <select name="duration">
+            <option value="">اختر — اختياري</option>
+            <option>أيام قليلة</option>
+            <option>أسابيع</option>
+            <option>شهر</option>
+            <option>أكتر من شهر</option>
+            <option>مش متحددة بعد</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="field">
+        <span>هل الجهاز موصوف من الطبيب؟ وإيه الإعدادات أو معدل الأكسجين المطلوب؟</span>
+        <textarea name="prescription" rows="3" placeholder="اكتب أي وصفة أو إعدادات عندك — أو اكتب «لسه»، وهننسّق مع الطبيب المعالج عند الحاجة."></textarea>
+      </label>
+
+      <div class="form-grid">
+        <label class="field">
+          <span>بتحتاجه إمتى؟</span>
+          <input type="date" name="needed_date">
+        </label>
+        <label class="field">
+          <span>المحافظة / المنطقة</span>
+          <input type="text" name="area" placeholder="مثال: القاهرة — مدينة نصر">
+        </label>
+      </div>
+
+      <label class="field">
+        <span>العنوان بالتفصيل</span>
+        <textarea name="address" rows="2" placeholder="الشارع، رقم العمارة، الدور والشقة، علامة مميزة..."></textarea>
+      </label>
+
+      <div class="form-grid">
+        <label class="field">
+          <span>اسم من نتواصل معاه</span>
+          <input type="text" name="contact_name" autocomplete="name">
+        </label>
+        <label class="field">
+          <span>رقم الموبايل</span>
+          <input type="tel" name="phone" placeholder="01xxxxxxxxx" autocomplete="tel" dir="ltr">
+        </label>
+      </div>
+
+      <label class="field">
+        <span>تفاصيل إضافية</span>
+        <textarea name="notes" rows="3" placeholder="أي تفاصيل تانية عن الحالة أو الجهاز الحالي إن وُجد..."></textarea>
+      </label>
+
+      <p class="form-error" id="deviceError" hidden></p>
+
+      <div class="send-actions">
+        <button type="button" class="btn btn-wa" id="deviceWhatsApp">إرسال عبر واتساب</button>
+        <button type="button" class="btn btn-mail" id="deviceEmail">إرسال عبر الإيميل</button>
+      </div>
+      <p class="field-hint">الإرسال بيفتح واتساب أو برنامج الإيميل عندك برسالة جاهزة بالتفاصيل دي، وانت بتدوس إرسال بنفسك.</p>
+    </form>
+  </div>
+</main>
+
+<footer class="home-footer">
+  <div class="container">
+    <nav class="home-footer-links" aria-label="روابط أسفل الصفحة">
+      <a href="privacy.html">سياسة الخصوصية</a>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <span>تطوير <span dir="ltr">SIS Labs</span></span>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a href="team.html">تعرّف على الفريق</a>
+    </nav>
+    <p class="muted">© <span id="year">2026</span> <span dir="ltr">Pneumorest</span> — رعاية تنفسية منزلية. جميع الحقوق محفوظة.</p>
+  </div>
+</footer>
+
+<div class="modal-backdrop" id="contactModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+    <button type="button" class="modal-close" data-close-contact aria-label="إغلاق">✕</button>
+    <h2 id="contactTitle">تواصل مع الفريق</h2>
+    <p class="modal-sub">اختر الطريقة اللي تناسبك:</p>
+    <a class="contact-row contact-call" href="tel:+201557899909">
+      <span class="contact-row-icon" aria-hidden="true">☎</span>
+      <span><strong>اتصل بينا</strong><small dir="ltr">01557899909</small></span>
+    </a>
+    <a class="contact-row contact-mail" href="mailto:sis.support.eg@gmail.com?subject=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20Pneumorest">
+      <span class="contact-row-icon" aria-hidden="true">✉</span>
+      <span><strong>ابعت إيميل</strong><small dir="ltr">sis.support.eg@gmail.com</small></span>
+    </a>
+    <a class="contact-row contact-wa" href="https://wa.me/201557899909?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20Pneumorest%20%D8%A7%D9%84%D8%B1%D8%B9%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AA%D9%86%D9%81%D8%B3%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84%D9%8A%D8%A9." target="_blank" rel="noopener">
+      <span class="contact-row-icon" aria-hidden="true">💬</span>
+      <span><strong>واتساب</strong><small dir="ltr">01557899909</small></span>
+    </a>
+  </div>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>

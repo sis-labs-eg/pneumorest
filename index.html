@@ -13,306 +13,104 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div class="topbar">
-  <div class="container topbar-inner">
-    <span>رعاية تنفسية منزلية للحالات التنفسية · تحت خطة الطبيب المعالج</span>
-    <a href="https://www.facebook.com/profile.php?id=61597936771357" target="_blank" rel="noopener">راسلنا على فيسبوك</a>
-  </div>
+<div class="bg-life" aria-hidden="true">
+  <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span>
 </div>
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="#top" aria-label="Pneumorest — الرئيسية">
+    <a class="brand" href="index.html" aria-label="Pneumorest — الرئيسية">
       <img src="assets/logo.jpg" alt="شعار Pneumorest" width="48" height="48">
       <span class="brand-text">
         <strong dir="ltr">Pneumorest</strong>
         <small dir="ltr">RESPIRATORY THERAPY</small>
       </span>
     </a>
-    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav" aria-label="فتح القائمة">☰</button>
-    <nav class="main-nav" id="mainNav">
-      <a href="#services">خدماتنا</a>
-      <a href="#devices">الأجهزة</a>
-      <a href="#how">كيف نعمل</a>
-      <a href="#followup">المتابعة</a>
-      <a href="#faq">أسئلة شائعة</a>
-      <a class="btn btn-small" href="https://www.facebook.com/profile.php?id=61597936771357" target="_blank" rel="noopener">راسلنا دلوقتي</a>
+    <nav class="main-nav home-nav" aria-label="التنقل الرئيسي">
+      <a href="emergency.html" class="nav-emergency">طوارئ</a>
+      <a href="request-service.html">اطلب خدمة</a>
+      <a href="devices.html">محتاج جهاز</a>
+      <button type="button" class="nav-contact-btn" data-open-contact>تواصل مع الفريق</button>
     </nav>
   </div>
 </header>
 
-<main id="top">
-  <!-- ===== Hero ===== -->
-  <section class="hero">
-    <div class="container hero-inner">
-      <div class="hero-copy reveal">
-        <p class="eyebrow">الرعاية التنفسية المنزلية · Home Respiratory Care</p>
-        <h1>رعاية تنفسية كاملة…<br><span>جوّه البيت.</span></h1>
-        <p class="lead">
-          <strong dir="ltr">Pneumorest</strong> شركة متخصصة في الرعاية التنفسية بالمنزل: علاج بالأكسجين،
-          ضبط ومتابعة أجهزة <span dir="ltr">BiPAP / CPAP</span>، رعاية الشق الحنجري والشفط،
-          وجلسات تأهيل رئوي — بخطة مكتوبة وتحت إشراف الطبيب المعالج، عشان المريض يكمّل علاجه
-          بأمان بين أهله وفي بيته.
-        </p>
-        <div class="hero-actions">
-          <a class="btn" href="https://www.facebook.com/profile.php?id=61597936771357" target="_blank" rel="noopener">كلمنا على فيسبوك</a>
-          <a class="btn btn-ghost" href="#services">اكتشف خدماتنا</a>
-        </div>
-        <ul class="hero-points">
-          <li>تحت خطة الطبيب المعالج دائمًا</li>
-          <li>ضبط الأجهزة ومتابعتها في المنزل</li>
-          <li>تعليم المريض والأسرة للعناية اليومية</li>
-        </ul>
-      </div>
-      <div class="hero-side reveal">
-        <figure class="hero-photo">
-          <img src="assets/home-care.webp" alt="أخصائية رعاية تنفسية تضبط ماسك جهاز تنفس لمريض في المنزل">
-          <figcaption>متابعة تنفسية منزلية — صورة توضيحية للخدمة</figcaption>
-        </figure>
-        <div class="vitals-card" aria-label="نموذج توضيحي لبطاقة متابعة العلامات التنفسية">
-          <div class="vitals-head"><span>متابعة الحالة</span><small>نموذج توضيحي</small></div>
-          <div class="vitals-row"><span>تشبع الأكسجين</span><strong>يُقاس ويوثّق</strong></div>
-          <div class="vitals-row"><span>حالة الجهاز</span><strong>ماسك · خراطيم · تسريب</strong></div>
-          <div class="vitals-row"><span>إفرازات الشفط</span><strong>تُقيَّم عند الحاجة</strong></div>
-        </div>
-      </div>
+<main id="top" class="home-main">
+  <section class="home-hero">
+    <div class="breath-logo" role="img" aria-label="شعار Pneumorest — رئتان تتنفسان بهدوء">
+      <img class="breath-base" src="assets/logo.jpg" alt="">
+      <img class="breath-lungs" src="assets/logo-lungs.png" alt="" aria-hidden="true">
     </div>
-  </section>
+    <h1>رعاية تنفسية كاملة… جوّه البيت</h1>
+    <p class="home-lead">علاج بالأكسجين، ضبط ومتابعة أجهزة <span dir="ltr">BiPAP / CPAP</span>، رعاية الشق الحنجري والشفط، وجلسات تأهيل رئوي — بخطة مكتوبة وتحت إشراف الطبيب المعالج.</p>
 
-  <div class="marquee" aria-hidden="true"><div class="marquee-track">
-    <span>علاج بالأكسجين ✦ أجهزة BiPAP / CPAP ✦ رعاية الشق الحنجري ✦ شفط وإخلاء إفرازات ✦ تأهيل رئوي ✦ مكثفات أكسجين ✦ أجهزة شفط ✦ متابعة منزلية ✦ تعليم الأسرة ✦ </span><span>علاج بالأكسجين ✦ أجهزة BiPAP / CPAP ✦ رعاية الشق الحنجري ✦ شفط وإخلاء إفرازات ✦ تأهيل رئوي ✦ مكثفات أكسجين ✦ أجهزة شفط ✦ متابعة منزلية ✦ تعليم الأسرة ✦ </span>
-  </div></div>
-
-  <!-- ===== Services ===== -->
-  <section class="section" id="services">
-    <div class="container">
-      <div class="section-head reveal">
-        <p class="eyebrow">خدماتنا</p>
-        <h2>كل اللي محتاجه المريض التنفسي… في البيت</h2>
-        <p>خدمات رعاية تنفسية متكاملة بتشتغل مع بعض تحت خطة واحدة من الطبيب المعالج — من تركيب الجهاز لحد المتابعة والتعليم اليومي.</p>
-      </div>
-      <div class="filter-row reveal" role="tablist" aria-label="تصفية الخدمات">
-        <button class="filter-btn is-active" data-filter="all">كل الخدمات</button>
-        <button class="filter-btn" data-filter="oxygen">أكسجين</button>
-        <button class="filter-btn" data-filter="devices">أجهزة تنفس</button>
-        <button class="filter-btn" data-filter="trach">شق حنجري وشفط</button>
-        <button class="filter-btn" data-filter="rehab">تأهيل رئوي</button>
-        <button class="filter-btn" data-filter="follow">متابعة وتعليم</button>
-      </div>
-      <div class="grid cards-3" id="servicesGrid">
-        <article class="card reveal" data-cat="oxygen">
-          <div class="icon" aria-hidden="true">O₂</div>
-          <h3>العلاج بالأكسجين المنزلي</h3>
-          <p><span dir="ltr">Oxygen Therapy</span> — توفير مكثفات الأكسجين وتركيبها بالمنزل، ضبط معدل التدفق حسب وصفة الطبيب، ومتابعة التشبع والالتزام بالاستخدام بأمان.</p>
-        </article>
-        <article class="card reveal" data-cat="devices">
-          <div class="icon" aria-hidden="true">≈</div>
-          <h3>أجهزة BiPAP وCPAP في البيت</h3>
-          <p>إعداد وضبط أجهزة التنفس غير الغازية، تركيب الماسك والخراطيم، ومتابعة التسريب والراحة أثناء الاستخدام — من دون أي تغيير في الإعدادات إلا بتعليمات الطبيب.</p>
-        </article>
-        <article class="card reveal" data-cat="devices follow">
-          <div class="icon" aria-hidden="true">⌂</div>
-          <h3>تجهيز البيت قبل الخروج من المستشفى</h3>
-          <p>بنجهّز مكان المريض في البيت قبل الخروج: الجهاز المناسب، الأكسجين، وطريقة الاستخدام اليومية — عشان الانتقال من المستشفى للبيت يكون آمن وواضح للأسرة.</p>
-        </article>
-        <article class="card reveal" data-cat="trach">
-          <div class="icon" aria-hidden="true">✚</div>
-          <h3>رعاية الشق الحنجري</h3>
-          <p><span dir="ltr">Tracheostomy Care</span> — العناية اليومية بمكان الشق الحنجري وأنبوبته، تعليم الأسرة خطوات التنظيف والعناية، وملاحظة العلامات التي تستدعي الرجوع للطبيب.</p>
-        </article>
-        <article class="card reveal" data-cat="trach">
-          <div class="icon" aria-hidden="true">◎</div>
-          <h3>الشفط وإخلاء الإفرازات</h3>
-          <p>استخدام أجهزة الشفط بالطريقة الصحيحة والآمنة، وتقنيات مساعدة على إخلاء الإفرازات لتخفيف الإحساس بضيق النفس وتحسين راحة المريض.</p>
-        </article>
-        <article class="card reveal" data-cat="rehab">
-          <div class="icon" aria-hidden="true">❋</div>
-          <h3>الجلسات والتأهيل الرئوي</h3>
-          <p><span dir="ltr">Respiratory Rehab</span> — جلسات تنفسية وتمارين تأهيل رئوي لتقوية عضلات التنفس، وتحسين التحمّل والحركة تدريجيًا حسب قدرة كل مريض.</p>
-        </article>
-        <article class="card reveal" data-cat="follow">
-          <div class="icon" aria-hidden="true">✎</div>
-          <h3>تقييم ومتابعة منزلية</h3>
-          <p>زيارات تقييم ومتابعة دورية للأعراض والأجهزة، توثيق الحالة، وتنسيق مستمر مع الطبيب المعالج وأسرة المريض.</p>
-        </article>
-        <article class="card reveal" data-cat="follow">
-          <div class="icon" aria-hidden="true">☰</div>
-          <h3>تعليم المريض والأسرة</h3>
-          <p>شرح عملي خطوة بخطوة للاستخدام اليومي والتنظيف والعناية بالجهاز والشق الحنجري، والعلامات اللي تستدعي مراجعة الطبيب فورًا.</p>
-        </article>
-        <article class="card reveal" data-cat="devices">
-          <div class="icon" aria-hidden="true">▣</div>
-          <h3>بيع وتأجير أجهزة تنفسية</h3>
-          <p>أجهزة <span dir="ltr">BiPAP / CPAP</span> ومكثفات أكسجين وأجهزة شفط للبيع أو التأجير حسب التوافر، مع التركيب والضبط والتعليم على الاستخدام.</p>
-        </article>
-      </div>
+    <div class="action-grid">
+      <a class="action-btn action-emergency" href="emergency.html">
+        <span class="action-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="10" stroke-width="1.4" opacity=".65"/></svg>
+        </span>
+        <span class="action-title">طوارئ</span>
+        <span class="action-sub">لو الحالة طارئة دلوقتي</span>
+      </a>
+      <a class="action-btn action-service" href="request-service.html">
+        <span class="action-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5.5c1.2-1 1.8-2 1.8-3.5"/><path d="M4 21c2.5-4 5-6 8-6s5.5 2 8 6"/><path d="M12 15c-2.8 0-5-2-5-4.8C7 7.4 9 5 12 5s5 2.4 5 5.2c0 2.8-2.2 4.8-5 4.8Z"/><path d="M12 5v10"/></svg>
+        </span>
+        <span class="action-title">اطلب خدمة</span>
+        <span class="action-sub">رعاية تنفسية في البيت</span>
+      </a>
+      <a class="action-btn action-device" href="devices.html">
+        <span class="action-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="11" rx="3"/><path d="M8 18v2M16 18v2"/><path d="M7 12h3l1.5-2.5L13 13h4"/></svg>
+        </span>
+        <span class="action-title">محتاج جهاز</span>
+        <span class="action-sub">إيجار أو تأجير أو شراء</span>
+      </a>
+      <button type="button" class="action-btn action-contact" data-open-contact>
+        <span class="action-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 14.5c-.3-.1-1.8-.9-2-1-.3-.1-.5-.2-.8.2l-1 1.2c-2-1-3.4-2.4-4.4-4.4l1.2-1c.4-.3.3-.5.2-.8-.1-.2-1-2-1.1-2.1-.1-.3-.3-.2-.6-.2H5.6c-.2 0-.6.3-.6.9 0 4.5 4.9 9.4 9.4 9.4.6 0 .9-.4.9-.6v-1.5c0-.3-.2-.4-.7-.6Z"/><circle cx="18" cy="6" r="3.2"/></svg>
+        </span>
+        <span class="action-title">تواصل مع الفريق</span>
+        <span class="action-sub">اتصال · إيميل · واتساب</span>
+      </button>
     </div>
-  </section>
 
-  <!-- ===== Devices / home setup ===== -->
-  <section class="section section-alt" id="devices">
-    <div class="container split">
-      <div class="reveal">
-        <p class="eyebrow">تجهيز المنزل</p>
-        <h2>غرفة النوم بتتجهّز لغرفة رعاية تنفسية</h2>
-        <p>جهاز تنفس مضبوط، أكسجين آمن، وطريقة استخدام واضحة للأسرة — كل ده في البيت، قبل ما المريض يخرج من المستشفى وبعده.</p>
-        <div class="device-list">
-          <div class="device">
-            <h3>أجهزة BiPAP / CPAP</h3>
-            <p>أجهزة تنفس غير غازية للاستخدام المنزلي، مع الماسك والخراطيم والإعداد الأولي حسب خطة الطبيب.</p>
-          </div>
-          <div class="device">
-            <h3>مكثفات أكسجين</h3>
-            <p><span dir="ltr">Oxygen Concentrators</span> لتوفير أكسجين منزلي مستمر بمعدل التدفق الذي يحدده الطبيب.</p>
-          </div>
-          <div class="device">
-            <h3>أجهزة شفط</h3>
-            <p>أجهزة شفط للإفرازات للاستخدام المنزلي، مع تعليم الأسرة طريقة الاستخدام الآمنة والتنظيف.</p>
-          </div>
-        </div>
-        <p class="note">للاستفسار عن التوافر والأسعار ومدة ومكان التأجير، راسلنا عبر صفحة <span dir="ltr">Pneumorest</span> على فيسبوك.</p>
-      </div>
-      <figure class="photo-note reveal">
-        <img src="assets/hero-lungs.webp" alt="صورة توضيحية برئتين مضيئتين بهوية Pneumorest">
-        <figcaption>صورة توضيحية من هوية Pneumorest البصرية.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- ===== How it works ===== -->
-  <section class="section" id="how">
-    <div class="container">
-      <div class="section-head reveal">
-        <p class="eyebrow">كيف نعمل</p>
-        <h2>من أول رسالة لحد ما الرعاية تبدأ</h2>
-        <p>أربع خطوات واضحة، ومن غير أي التزام قبل ما تقرر.</p>
-      </div>
-      <ol class="steps">
-        <li class="reveal"><span>١</span><h3>راسلنا على فيسبوك</h3><p>ابعت تفاصيل موجزة عن حالة المريض والجهاز المطلوب أو المستخدم حاليًا، ونجاوب على أسئلتك الأولية.</p></li>
-        <li class="reveal"><span>٢</span><h3>تقييم تنفسي للحالة</h3><p>بنراجع تقارير الطبيب وخطة العلاج الحالية، ونقيّم احتياجات المريض التنفسية، ونحدد إيه اللي ينفع يتعمل في البيت.</p></li>
-        <li class="reveal"><span>٣</span><h3>خطة رعاية تنفسية مكتوبة</h3><p>خطة بتوضّح الأجهزة والأكسجين والزيارات والمتابعة، وتبنى على تعليمات الطبيب المعالج — ولا نبدأ أو نغيّر علاجًا من عندنا.</p></li>
-        <li class="reveal"><span>٤</span><h3>تجهيز البيت وبدء المتابعة</h3><p>الجهاز والأكسجين يوصلوا البيت، ونعلّم الأسرة الاستخدام اليومي، وبعدها تبدأ المتابعة الموثّقة والتنسيق مع الطبيب.</p></li>
-      </ol>
-      <aside class="alert reveal" role="note">
-        <strong>تنبيه مهم:</strong>
-        هذا الموقع للتعريف بالخدمة والتوعية، ولا يُعد بديلًا عن تقييم الطبيب.
-        في حالة ضيق نَفَس شديد أو ازرقاق أو هبوط في الوعي أو أي أعراض طارئة،
-        اطلب الرعاية الطارئة فورًا وتوجّه لأقرب طوارئ — لا تنتظر ردًا عبر فيسبوك أو الموقع.
-      </aside>
-    </div>
-  </section>
-
-  <!-- ===== Follow-up ===== -->
-  <section class="section section-alt" id="followup">
-    <div class="container">
-      <div class="section-head reveal">
-        <p class="eyebrow">المتابعة</p>
-        <h2>مش بنسيب الحالة لوحدها</h2>
-        <p>كل حالة ليها متابعة موثّقة: قياس، مراجعة للجهاز، وتواصل واضح مع الأسرة والطبيب المعالج.</p>
-      </div>
-      <div class="goal-banner reveal">
-        <strong>الهدف:</strong> متابعة تنفسية منتظمة في البيت، وملاحظة أي تغيّر بدري قبل ما الحالة تحتاج تدخّل أكبر.
-      </div>
-      <div class="grid cards-3">
-        <div class="card reveal"><span class="when">كل زيارة</span><h3>تقييم وتوثيق</h3><p>تسجيل الأعراض وتشبع الأكسجين وحالة المريض، وتوثيق أي تغيّر في الحالة أو الجهاز.</p></div>
-        <div class="card reveal"><span class="when">حسب الخطة</span><h3>مراجعة الجهاز</h3><p>متابعة الماسك والخراطيم والتسريب والفلاتر، وضبط الجهاز ضمن حدود خطة الطبيب فقط.</p></div>
-        <div class="card reveal"><span class="when">عند الحاجة</span><h3>شفط وإخلاء إفرازات</h3><p>مساعدة على إخلاء الإفرازات بالطريقة الآمنة، وتعليم الأسرة الخطوات الصحيحة.</p></div>
-        <div class="card reveal"><span class="when">لأهل المريض</span><h3>شرح ومتابعة مستمرة</h3><p>نجاوب على أسئلة الأسرة في الاستخدام اليومي والعناية، ونوضّح العلامات اللي تستدعي الرجوع للطبيب.</p></div>
-        <div class="card reveal"><span class="when">تنسيق طبي</span><h3>مع الطبيب المعالج</h3><p>أي تعديل في الأكسجين أو إعدادات الجهاز يتم بتعليمات الطبيب، وإحنا بنوثّق وبنبلّغ بالتغيّرات.</p></div>
-        <div class="card reveal"><span class="when">تدريجي</span><h3>تأهيل رئوي</h3><p>جلسات وتمارين تنفس حسب قدرة المريض، لتحسين التحمّل والحركة وجودة الحياة اليومية.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== Why us ===== -->
-  <section class="section" id="why">
-    <div class="container">
-      <div class="section-head reveal">
-        <p class="eyebrow">لماذا Pneumorest؟</p>
-        <h2>تخصص واحد، خطة واحدة، متابعة واحدة</h2>
-      </div>
-      <div class="grid cards-3 numbered">
-        <div class="card reveal"><span class="num">01</span><h3>تخصص تنفسي فقط</h3><p>شغلنا مركز على الجهاز التنفسي: الأكسجين، أجهزة التنفس، الشق الحنجري، والتأهيل الرئوي — مش رعاية عامة.</p></div>
-        <div class="card reveal"><span class="num">02</span><h3>خطة الطبيب أولًا</h3><p>كل معدلات الأكسجين وإعدادات الأجهزة بتتبنى على تعليمات الطبيب المعالج، وبدونها مفيش بدء أو تعديل.</p></div>
-        <div class="card reveal"><span class="num">03</span><h3>خروج آمن من المستشفى</h3><p>بنجهّز البيت والجهاز قبل الخروج، ونعلّم الأسرة، عشان المريض ما يرجعش للمستشفى بسبب تركيب أو استخدام غلط.</p></div>
-        <div class="card reveal"><span class="num">04</span><h3>أجهزة مضبوطة ومتابَعة</h3><p>تركيب وضبط ومتابعة دورية للجهاز والماسك والخراطيم — للبيع أو التأجير حسب احتياج الحالة والتوافر.</p></div>
-        <div class="card reveal"><span class="num">05</span><h3>توثيق وتعليم أسرة</h3><p>كل زيارة موثّقة، والأسرة فاهمة الاستخدام اليومي والتنظيف والعناية، وعارفة إمتى ترجع للطبيب.</p></div>
-        <div class="card reveal"><span class="num">06</span><h3>متابعة بعد الاستقرار</h3><p>بعد ما الحالة تستقر، نكمل بالتأهيل الرئوي والمتابعة الدورية لحد ما المريض يرجع لحياته اليومية بأفضل قدرة ممكنة.</p></div>
-      </div>
-      <div class="stat-row reveal" aria-label="ملخص خدمات Pneumorest">
-        <div><strong>أكسجين منزلي</strong><span>تركيب وضبط ومتابعة</span></div>
-        <div><strong><span dir="ltr">BiPAP / CPAP</span></strong><span>بيع وتأجير وضبط</span></div>
-        <div><strong>شق حنجري وشفط</strong><span>عناية وتعليم أسرة</span></div>
-        <div><strong>تأهيل رئوي</strong><span>جلسات تدريجية بالبيت</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== Coverage ===== -->
-  <section class="coverage reveal" id="coverage">
-    <div class="container coverage-inner">
-      <h2>قولنا مكانك الأول</h2>
-      <p>نطاق التغطية بيتأكد عند التواصل حسب مكان المريض واحتياجه وحالة الجهاز المطلوب. راسلنا على فيسبوك وقولنا مكانك، وهنأكد لك إمكانية التغطية قبل أي خطوة.</p>
-      <a class="btn" href="https://www.facebook.com/profile.php?id=61597936771357" target="_blank" rel="noopener">اسأل عن التغطية</a>
-    </div>
-  </section>
-
-  <!-- ===== FAQ ===== -->
-  <section class="section" id="faq">
-    <div class="container narrow">
-      <div class="section-head reveal">
-        <p class="eyebrow">أسئلة شائعة</p>
-        <h2>أسئلة بتتكرر من الأهل</h2>
-      </div>
-      <div class="faq-list">
-        <details class="reveal"><summary>إيه فايدة الرعاية التنفسية في البيت بدل المستشفى؟</summary><p>المريض بيكمّل علاجه بين أهله وفي بيته، مع الأكسجين والجهاز المضبوط والمتابعة الموثّقة — وتقليل مشاوير المستشفى للحالات المستقرة ضمن خطة الطبيب.</p></details>
-        <details class="reveal"><summary>هل يمكن تعديل إعدادات جهاز BiPAP أو الأكسجين عند الحاجة؟</summary><p>أي تغيير في الإعدادات أو معدل الأكسجين يتم فقط بتعليمات الطبيب المعالج. دورنا ضبط الجهاز ومتابعته بأمان ضمن الخطة، وإبلاغ الطبيب بأي تغيّر في حالة المريض.</p></details>
-        <details class="reveal"><summary>هل الرعاية المنزلية بديل عن الطوارئ؟</summary><p>لا. الرعاية المنزلية للمتابعة والحالات المستقرة نسبيًا وفق خطة الطبيب، أما الأعراض الطارئة مثل ضيق النفس الشديد أو تغيّر الوعي فتستدعي رعاية طارئة فورية.</p></details>
-        <details class="reveal"><summary>هل أحتاج خطة أو أمرًا من الطبيب؟</summary><p>نعم — تبدأ الرعاية التنفسية وتتحدد الأجهزة ومعدلاتها بناءً على تقييم الطبيب المعالج، وننسّق معه في أي تعديل لاحق.</p></details>
-        <details class="reveal"><summary>الأجهزة بتتوفّر إزاي — بيع ولا تأجير؟</summary><p>بنوفّر أجهزة BiPAP ومكثفات الأكسجين وأجهزة الشفط للبيع والتأجير حسب التوافر واحتياج الحالة. راسلنا عبر فيسبوك للاستفسار عن النوع المتاح والسعر ومدة التأجير.</p></details>
-        <details class="reveal"><summary>إيه دور الأخصائي التنفسي في البيت؟</summary><p>التقييم والمتابعة، ضبط الأجهزة ضمن خطة الطبيب، عناية الشق الحنجري والشفط، التأهيل الرئوي، تعليم المريض والأسرة، والتوثيق والتنسيق مع الطبيب.</p></details>
-        <details class="reveal"><summary>أعرف التكلفة إزاي؟</summary><p>كل حالة ليها برنامجها حسب الجهاز والأكسجين وعدد الزيارات. راسلنا وهنوضّح لك البرنامج المناسب والتكلفة قبل ما تبدأ، من غير أي التزام.</p></details>
-        <details class="reveal"><summary>إزاي أبدأ؟</summary><p>راسل صفحة <span dir="ltr">Pneumorest</span> على فيسبوك ببيانات موجزة عن حالة المريض والجهاز المطلوب، وسنرد عليك بالخطوات التالية ونطاق التغطية المتاح.</p></details>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== CTA / Contact ===== -->
-  <section class="cta reveal" id="contact">
-    <div class="container cta-inner">
-      <img src="assets/hero-lungs.webp" alt="" aria-hidden="true">
-      <div>
-        <h2>محتاج رعاية تنفسية في البيت؟ كلمنا دلوقتي</h2>
-        <p>رسالة قصيرة تكفي إننا نفهم الحالة ونقولك إيه اللي ينفع يتعمل في البيت — من غير أي التزام قبل ما تقرر.</p>
-        <a class="btn" href="https://www.facebook.com/profile.php?id=61597936771357" target="_blank" rel="noopener">راسلنا على فيسبوك</a>
-        <ul class="contact-list">
-          <li><strong>فيسبوك:</strong> <a href="https://www.facebook.com/profile.php?id=61597936771357" target="_blank" rel="noopener" dir="ltr">Pneumorest</a></li>
-          <li><strong>هاتف / واتساب رسمي:</strong> يُضاف بعد التأكيد الرسمي</li>
-          <li><strong>التغطية:</strong> تُؤكَّد عند التواصل حسب المكان والحالة</li>
-        </ul>
-      </div>
-    </div>
+    <p class="home-note">تحت خطة الطبيب المعالج دائمًا · نطاق التغطية يُؤكَّد عند التواصل حسب المكان والحالة</p>
   </section>
 </main>
 
-<footer class="site-footer">
-  <div class="container footer-inner">
-    <div class="brand">
-      <img src="assets/logo.jpg" alt="" width="44" height="44">
-      <span class="brand-text"><strong dir="ltr">Pneumorest</strong><small dir="ltr">RESPIRATORY THERAPY</small></span>
-    </div>
-    <p>رعاية تنفسية منزلية · أكسجين · BiPAP / CPAP · شق حنجري · شفط · تأهيل رئوي · بيع وتأجير أجهزة تنفس</p>
-    <nav class="footer-nav">
-      <a href="#services">خدماتنا</a><a href="#devices">الأجهزة</a><a href="#how">كيف نعمل</a><a href="#faq">أسئلة شائعة</a>
-      <a href="https://www.facebook.com/profile.php?id=61597936771357" target="_blank" rel="noopener">فيسبوك</a>
+<footer class="home-footer">
+  <div class="container">
+    <nav class="home-footer-links" aria-label="روابط أسفل الصفحة">
+      <a href="privacy.html">سياسة الخصوصية</a>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <span>تطوير <span dir="ltr">SIS Labs</span></span>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a href="team.html">تعرّف على الفريق</a>
     </nav>
-    <p class="muted">© <span id="year">2026</span> <span dir="ltr">Pneumorest</span>. جميع الحقوق محفوظة.</p>
+    <p class="muted">© <span id="year">2026</span> <span dir="ltr">Pneumorest</span> — رعاية تنفسية منزلية. جميع الحقوق محفوظة.</p>
   </div>
 </footer>
 
-<div class="sticky-cta">
-  <a href="#services">الخدمات</a>
-  <a class="primary" href="https://www.facebook.com/profile.php?id=61597936771357" target="_blank" rel="noopener">راسلنا فيسبوك</a>
+<!-- Contact popup -->
+<div class="modal-backdrop" id="contactModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+    <button type="button" class="modal-close" data-close-contact aria-label="إغلاق">✕</button>
+    <h2 id="contactTitle">تواصل مع الفريق</h2>
+    <p class="modal-sub">اختر الطريقة اللي تناسبك:</p>
+    <a class="contact-row contact-call" href="tel:+201557899909">
+      <span class="contact-row-icon" aria-hidden="true">☎</span>
+      <span><strong>اتصل بينا</strong><small dir="ltr">01557899909</small></span>
+    </a>
+    <a class="contact-row contact-mail" href="mailto:sis.support.eg@gmail.com?subject=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20Pneumorest">
+      <span class="contact-row-icon" aria-hidden="true">✉</span>
+      <span><strong>ابعت إيميل</strong><small dir="ltr">sis.support.eg@gmail.com</small></span>
+    </a>
+    <a class="contact-row contact-wa" href="https://wa.me/201557899909?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20Pneumorest%20%D8%A7%D9%84%D8%B1%D8%B9%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AA%D9%86%D9%81%D8%B3%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84%D9%8A%D8%A9." target="_blank" rel="noopener">
+      <span class="contact-row-icon" aria-hidden="true">💬</span>
+      <span><strong>واتساب</strong><small dir="ltr">01557899909</small></span>
+    </a>
+  </div>
 </div>
 
 <script src="js/script.js"></script>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اطلب خدمة | Pneumorest</title>
+<meta name="description" content="اطلب خدمات الرعاية التنفسية المنزلية من Pneumorest: أكسجين، أجهزة BiPAP / CPAP، شق حنجري وشفط، تأهيل رئوي — تحت خطة الطبيب المعالج.">
+<link rel="icon" href="assets/logo.jpg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="Pneumorest — الرئيسية">
+      <img src="assets/logo.jpg" alt="شعار Pneumorest" width="48" height="48">
+      <span class="brand-text"><strong dir="ltr">Pneumorest</strong><small dir="ltr">RESPIRATORY THERAPY</small></span>
+    </a>
+    <nav class="main-nav home-nav" aria-label="التنقل الرئيسي">
+      <a href="emergency.html" class="nav-emergency">طوارئ</a>
+      <a href="request-service.html" class="is-current" aria-current="page">اطلب خدمة</a>
+      <a href="devices.html">محتاج جهاز</a>
+      <button type="button" class="nav-contact-btn" data-open-contact>تواصل مع الفريق</button>
+    </nav>
+  </div>
+</header>
+
+<main class="subpage">
+  <div class="container narrow">
+    <p class="eyebrow">اطلب خدمة</p>
+    <h1>طلب خدمات الرعاية التنفسية</h1>
+    <p class="lead-dark">املأ الخطوات الأربع، وبعدها ابعت الطلب واتساب أو إيميل — هنرد عليك ونأكد إمكانية التغطية والموعد.</p>
+
+    <form id="serviceForm" class="wizard" novalidate>
+      <div class="wizard-tabs" role="tablist" aria-label="خطوات طلب الخدمة">
+        <button type="button" class="wizard-tab is-active" data-tab="0" role="tab" aria-selected="true">١ · الخدمات</button>
+        <button type="button" class="wizard-tab" data-tab="1" role="tab" aria-selected="false">٢ · بيانات المريض</button>
+        <button type="button" class="wizard-tab" data-tab="2" role="tab" aria-selected="false">٣ · موعد الخدمة</button>
+        <button type="button" class="wizard-tab" data-tab="3" role="tab" aria-selected="false">٤ · العنوان والتواصل</button>
+      </div>
+
+      <!-- Tab 1: services drawer -->
+      <section class="wizard-panel is-active" data-panel="0">
+        <h2>اختار الخدمة أو الخدمات المطلوبة</h2>
+        <p class="field-hint">تقدر تختار أكتر من خدمة. دوس على أي خدمة عشان تشوف تفاصيلها وتحددها.</p>
+        <div class="service-drawer">
+          <details class="service-item">
+            <summary><label class="check-line"><input type="checkbox" name="service" value="العلاج بالأكسجين المنزلي"> العلاج بالأكسجين المنزلي</label></summary>
+            <p>توفير مكثفات الأكسجين وتركيبها بالمنزل، وضبط معدل التدفق حسب وصفة الطبيب، ومتابعة التشبع والالتزام بالاستخدام بأمان.</p>
+          </details>
+          <details class="service-item">
+            <summary><label class="check-line"><input type="checkbox" name="service" value="أجهزة BiPAP / CPAP في البيت"> أجهزة <span dir="ltr">BiPAP / CPAP</span> في البيت</label></summary>
+            <p>إعداد وضبط أجهزة التنفس غير الغازية، وتركيب الماسك والخراطيم، ومتابعة التسريب والراحة أثناء الاستخدام — من دون أي تغيير في الإعدادات إلا بتعليمات الطبيب.</p>
+          </details>
+          <details class="service-item">
+            <summary><label class="check-line"><input type="checkbox" name="service" value="رعاية الشق الحنجري"> رعاية الشق الحنجري</label></summary>
+            <p>العناية اليومية بمكان الشق الحنجري وأنبوبته، وتعليم الأسرة خطوات التنظيف والعناية، وملاحظة العلامات التي تستدعي الرجوع للطبيب.</p>
+          </details>
+          <details class="service-item">
+            <summary><label class="check-line"><input type="checkbox" name="service" value="الشفط وإخلاء الإفرازات"> الشفط وإخلاء الإفرازات</label></summary>
+            <p>استخدام أجهزة الشفط بالطريقة الصحيحة والآمنة، وتقنيات مساعدة على إخلاء الإفرازات لتخفيف الإحساس بضيق النفس وتحسين راحة المريض.</p>
+          </details>
+          <details class="service-item">
+            <summary><label class="check-line"><input type="checkbox" name="service" value="الجلسات والتأهيل الرئوي"> الجلسات والتأهيل الرئوي</label></summary>
+            <p>جلسات تنفسية وتمارين تأهيل رئوي لتقوية عضلات التنفس، وتحسين التحمّل والحركة تدريجيًا حسب قدرة كل مريض.</p>
+          </details>
+          <details class="service-item">
+            <summary><label class="check-line"><input type="checkbox" name="service" value="تقييم ومتابعة منزلية"> تقييم ومتابعة منزلية</label></summary>
+            <p>زيارات تقييم ومتابعة دورية للأعراض والأجهزة، وتوثيق الحالة، وتنسيق مستمر مع الطبيب المعالج وأسرة المريض.</p>
+          </details>
+          <details class="service-item">
+            <summary><label class="check-line"><input type="checkbox" name="service" value="تعليم المريض والأسرة"> تعليم المريض والأسرة</label></summary>
+            <p>شرح عملي خطوة بخطوة للاستخدام اليومي والتنظيف والعناية بالجهاز والشق الحنجري، والعلامات اللي تستدعي مراجعة الطبيب فورًا.</p>
+          </details>
+          <details class="service-item">
+            <summary><label class="check-line"><input type="checkbox" name="service" value="تجهيز البيت قبل الخروج من المستشفى"> تجهيز البيت قبل الخروج من المستشفى</label></summary>
+            <p>تجهيز مكان المريض في البيت قبل الخروج: الجهاز المناسب، والأكسجين، وطريقة الاستخدام اليومية — عشان الانتقال من المستشفى للبيت يكون آمن وواضح للأسرة.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- Tab 2: patient data -->
+      <section class="wizard-panel" data-panel="1">
+        <h2>بيانات المريض</h2>
+        <div class="form-grid">
+          <label class="field">
+            <span>اسم المريض</span>
+            <input type="text" name="patient_name" placeholder="الاسم بالكامل" autocomplete="name">
+          </label>
+          <label class="field">
+            <span>السن</span>
+            <input type="number" name="age" min="0" max="120" placeholder="مثال: 65 سنة">
+          </label>
+        </div>
+        <fieldset class="field">
+          <legend>المشكلة الصحية <small>(اختيار من متعدد)</small></legend>
+          <div class="chip-grid">
+            <label class="chip"><input type="checkbox" name="problem" value="ضيق نَفَس مزمن"> ضيق نَفَس مزمن</label>
+            <label class="chip"><input type="checkbox" name="problem" value="ربو"> ربو</label>
+            <label class="chip"><input type="checkbox" name="problem" value="مرض انسدادي مزمن (COPD)"> مرض انسدادي مزمن</label>
+            <label class="chip"><input type="checkbox" name="problem" value="توقف النَّفَس أثناء النوم"> توقف النَّفَس أثناء النوم</label>
+            <label class="chip"><input type="checkbox" name="problem" value="فشل تنفسي"> فشل تنفسي</label>
+            <label class="chip"><input type="checkbox" name="problem" value="بعد التهاب رئوي / عدوى صدرية"> بعد التهاب رئوي / عدوى صدرية</label>
+            <label class="chip"><input type="checkbox" name="problem" value="يحتاج أكسجين منزلي"> يحتاج أكسجين منزلي</label>
+            <label class="chip"><input type="checkbox" name="problem" value="يستخدم BiPAP / CPAP حاليًا"> يستخدم <span dir="ltr">BiPAP / CPAP</span> حاليًا</label>
+            <label class="chip"><input type="checkbox" name="problem" value="يوجد شق حنجري"> يوجد شق حنجري</label>
+            <label class="chip"><input type="checkbox" name="problem" value="صعوبة إخلاء الإفرازات / كحة ضعيفة"> صعوبة إخلاء الإفرازات / كحة ضعيفة</label>
+            <label class="chip"><input type="checkbox" name="problem" value="ضعف عضلات التنفس / صعوبة حركة"> ضعف عضلات التنفس / صعوبة حركة</label>
+            <label class="chip"><input type="checkbox" name="problem" value="أخرى"> أخرى — اكتبها في التاريخ المرضي تحت</label>
+          </div>
+        </fieldset>
+        <label class="field">
+          <span>التاريخ المرضي</span>
+          <textarea name="history" rows="4" placeholder="أهم الأمراض السابقة أو الحالية، العمليات، الأدوية الأساسية، وأي تقرير طبي مهم..."></textarea>
+        </label>
+      </section>
+
+      <!-- Tab 3: timing -->
+      <section class="wizard-panel" data-panel="2">
+        <h2>محتاج الخدمة إمتى؟</h2>
+        <div class="radio-list">
+          <label class="radio-card">
+            <input type="radio" name="timing" value="عاجلًا">
+            <span><strong>عاجلًا</strong><small>في أقرب وقت ممكن</small></span>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="timing" value="في خلال ٦ ساعات">
+            <span><strong>في خلال ٦ ساعات</strong><small>خلال الست ساعات الجاية</small></span>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="timing" value="" id="timingSpecificRadio">
+            <span><strong>في معاد محدد</strong><small>بتنسيق مسبق مع الفريق</small></span>
+          </label>
+        </div>
+        <label class="field" id="specificDateWrap" hidden>
+          <span>المعاد المطلوب (بتنسيق مسبق مع الفريق)</span>
+          <input type="datetime-local" name="specific_date">
+        </label>
+        <label class="field">
+          <span>ملاحظات عن الموعد</span>
+          <textarea name="timing_notes" rows="2" placeholder="أيوه، مثلًا: بعد خروج المريض من المستشفى بيومين، أو صباحًا قبل..."></textarea>
+        </label>
+        <aside class="alert" role="note">
+          <strong>تنبيه:</strong> لو الحالة طارئة دلوقتي، اتصل بـ <a href="emergency.html">الإسعاف فورًا</a> — فورم الطلب ده للرعاية المنزلية المخططة والمتابعة.
+        </aside>
+      </section>
+
+      <!-- Tab 4: address & contact -->
+      <section class="wizard-panel" data-panel="3">
+        <h2>العنوان وبيانات التواصل</h2>
+        <div class="form-grid">
+          <label class="field">
+            <span>المحافظة / المنطقة</span>
+            <input type="text" name="area" placeholder="مثال: القاهرة — مدينة نصر">
+          </label>
+          <label class="field">
+            <span>اسم من نتواصل معاه</span>
+            <input type="text" name="contact_name" placeholder="اسم المريض أو أحد الأقارب" autocomplete="name">
+          </label>
+        </div>
+        <label class="field">
+          <span>العنوان بالتفصيل</span>
+          <textarea name="address" rows="3" placeholder="اسم الشارع، رقم العمارة، الدور والشقة، وأي علامة مميزة..."></textarea>
+        </label>
+        <div class="form-grid">
+          <label class="field">
+            <span>رقم الموبايل</span>
+            <input type="tel" name="phone" placeholder="01xxxxxxxxx" autocomplete="tel" dir="ltr">
+          </label>
+          <label class="field">
+            <span>البريد الإلكتروني <small>(اختياري)</small></span>
+            <input type="email" name="email" placeholder="name@example.com" autocomplete="email" dir="ltr">
+          </label>
+        </div>
+        <label class="check-line">
+          <input type="checkbox" name="whatsapp_same" checked> نفس الرقم عليه واتساب
+        </label>
+        <label class="field">
+          <span>ملاحظات إضافية</span>
+          <textarea name="notes" rows="3" placeholder="أي تفاصيل تانية تساعدنا نفهم الحالة والاحتياج..."></textarea>
+        </label>
+      </section>
+
+      <p class="form-error" id="serviceError" hidden></p>
+
+      <div class="wizard-nav">
+        <button type="button" class="btn btn-ghost-dark" id="wizardPrev" hidden>السابق</button>
+        <span class="wizard-step-label" id="wizardStepLabel">خطوة ١ من ٤</span>
+        <button type="button" class="btn" id="wizardNext">التالي</button>
+      </div>
+
+      <div class="wizard-send" id="wizardSend" hidden>
+        <p>تمام، الطلب جاهز. ابعته بالطريقة اللي تناسبك — الرسالة هتتجهّز تلقائيًا بالبيانات اللي كتبتها:</p>
+        <div class="send-actions">
+          <button type="button" class="btn btn-wa" id="sendWhatsApp">إرسال عبر واتساب</button>
+          <button type="button" class="btn btn-mail" id="sendEmail">إرسال عبر الإيميل</button>
+        </div>
+        <p class="field-hint">مفيش باك إند هنا: الإرسال بيفتح واتساب أو برنامج الإيميل عندك برسالة جاهزة، وانت بتدوس إرسال بنفسك.</p>
+      </div>
+    </form>
+  </div>
+</main>
+
+<footer class="home-footer">
+  <div class="container">
+    <nav class="home-footer-links" aria-label="روابط أسفل الصفحة">
+      <a href="privacy.html">سياسة الخصوصية</a>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <span>تطوير <span dir="ltr">SIS Labs</span></span>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a href="team.html">تعرّف على الفريق</a>
+    </nav>
+    <p class="muted">© <span id="year">2026</span> <span dir="ltr">Pneumorest</span> — رعاية تنفسية منزلية. جميع الحقوق محفوظة.</p>
+  </div>
+</footer>
+
+<div class="modal-backdrop" id="contactModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+    <button type="button" class="modal-close" data-close-contact aria-label="إغلاق">✕</button>
+    <h2 id="contactTitle">تواصل مع الفريق</h2>
+    <p class="modal-sub">اختر الطريقة اللي تناسبك:</p>
+    <a class="contact-row contact-call" href="tel:+201557899909">
+      <span class="contact-row-icon" aria-hidden="true">☎</span>
+      <span><strong>اتصل بينا</strong><small dir="ltr">01557899909</small></span>
+    </a>
+    <a class="contact-row contact-mail" href="mailto:sis.support.eg@gmail.com?subject=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20Pneumorest">
+      <span class="contact-row-icon" aria-hidden="true">✉</span>
+      <span><strong>ابعت إيميل</strong><small dir="ltr">sis.support.eg@gmail.com</small></span>
+    </a>
+    <a class="contact-row contact-wa" href="https://wa.me/201557899909?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20Pneumorest%20%D8%A7%D9%84%D8%B1%D8%B9%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AA%D9%86%D9%81%D8%B3%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84%D9%8A%D8%A9." target="_blank" rel="noopener">
+      <span class="contact-row-icon" aria-hidden="true">💬</span>
+      <span><strong>واتساب</strong><small dir="ltr">01557899909</small></span>
+    </a>
+  </div>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
