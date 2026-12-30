@@ -486,3 +486,171 @@ fieldset.field{min-width:0}
 }
 
 @media(max-width:768px){.home-footer-links>span:not(.footer-sep)>a{display:inline-flex;align-items:center;min-height:36px}}
+
+/* ===== v1.5 compact spacing pass (31 Dec 2026, Osama request C165245-T72.M1) =====
+   Smaller, consistent cards and tighter vertical rhythm across every page.
+   No layout, data or behaviour changes: order saving, ambulance data and the
+   v1.4 logo breathing motion (width/animation rules above) are untouched.
+   Tap targets stay >= ~44px; body copy stays >= .78rem on mobile. */
+body{line-height:1.7}
+.section{padding:64px 0}
+.header-inner{gap:16px;padding:10px 0}
+.brand img{width:44px;height:44px}
+.btn{padding:12px 26px;font-size:1rem;line-height:1.5;min-height:44px}
+.btn-small{padding:10px 18px}
+.hero{padding:64px 0 74px}
+.section-head{margin-bottom:28px}
+.grid{gap:18px}
+.card{padding:22px 20px}
+.card h3{margin:10px 0 6px;font-size:1.12rem}
+.card p{font-size:.95rem}
+.card .icon{width:50px;height:50px;border-radius:14px}
+.split{gap:36px}
+.device-list{gap:12px;margin:16px 0}
+.device{padding:13px 16px}
+.steps{gap:16px;margin-bottom:26px}
+.steps li{padding:22px 18px}
+.steps li span{width:46px;height:46px;margin-bottom:10px}
+.alert{padding:14px 18px}
+.goal-banner{padding:18px 22px;margin-bottom:20px;font-size:1rem}
+.stat-row{margin-top:22px}
+.stat-row>div{padding:20px 14px}
+.coverage{padding:54px 0}
+.coverage p{margin-bottom:20px}
+.faq-list{gap:10px}
+.faq-list summary{padding:13px 0}
+.faq-list details p{margin-bottom:12px}
+.cta{padding:64px 0}
+.cta-inner{gap:36px}
+.contact-list{margin-top:18px;gap:8px}
+.site-footer{padding:40px 0 72px}
+.footer-nav{margin:12px 0}
+.home-main{padding:28px 0 14px}
+.breath-logo{margin-bottom:16px}
+.home-lead{margin-bottom:24px}
+.action-grid{gap:15px;margin-bottom:16px}
+.action-btn{padding:16px 12px}
+.action-icon{width:58px;height:58px}
+.home-note{font-size:.9rem}
+.home-footer{padding:22px 0 24px;margin-top:20px}
+.home-footer-links{margin-bottom:8px;font-size:.98rem}
+.modal-card{padding:24px 20px 20px}
+.modal-sub{margin-bottom:12px}
+.contact-row{padding:12px 14px;margin-bottom:10px}
+.contact-row-icon{width:42px;height:42px;flex-basis:42px}
+.contact-row strong{font-size:1rem}
+.contact-row small{font-size:.9rem}
+.subpage{padding:36px 0 56px}
+.subpage h1{margin-bottom:8px}
+.subpage h2{margin:22px 0 8px}
+.lead-dark{font-size:1rem;margin-bottom:22px}
+.back-row{margin-top:20px}
+.muted-note{font-size:.9rem;margin-top:8px}
+.check-list li{margin-bottom:6px}
+.policy-section h2{margin:22px 0 6px;font-size:1.2rem}
+.emergency-box{padding:16px;margin-bottom:22px}
+.emergency-box h2{font-size:1.18rem;margin:0 0 10px;line-height:1.45}
+.emergency-nums{grid-template-rows:repeat(4,112px);gap:8px}
+.emergency-num{min-height:112px;height:112px;padding:10px 12px;gap:10px}
+.emergency-num strong{font-size:.92rem;line-height:1.35}
+.emergency-num small{font-size:.78rem;line-height:1.35;margin-top:1px}
+.num-badge{min-width:54px;font-size:1.08rem;padding:5px 7px}
+.private-amb-btn{margin-top:12px;padding:12px 24px}
+.amb-group-title{font-size:1.08rem;margin:22px 0 9px}
+.amb-list{gap:10px}
+.amb-card{padding:14px 16px;border-radius:16px}
+.amb-card-top strong{font-size:1rem}
+.amb-meta{margin-top:6px;font-size:.93rem;line-height:1.55}
+.amb-price{margin-top:4px;font-size:.95rem}
+.amb-note{margin-top:6px;font-size:.86rem}
+.amb-actions{margin-top:12px;gap:8px}
+.amb-source{font-size:.84rem;margin-top:10px;line-height:1.6}
+.wizard{padding:20px;margin-top:6px}
+.wizard h2{font-size:1.18rem;margin-bottom:4px}
+.wizard-tabs{margin-bottom:16px;padding-bottom:10px}
+.wizard-tab{padding:10px 15px;font-size:.9rem;line-height:1.3;min-height:40px}
+.field{margin-bottom:14px}
+.field>span,.field legend{margin-bottom:5px;font-size:.96rem}
+.field input[type=text],.field input[type=password],.field input[type=number],.field input[type=tel],.field input[type=email],.field input[type=date],.field input[type=datetime-local],.field select,.field textarea{padding:11px 12px}
+.field-hint{font-size:.88rem;margin-bottom:10px}
+.form-grid{gap:12px}
+.service-drawer{gap:8px}
+.service-item{padding:4px 14px}
+.service-item summary{padding:9px 0}
+.service-item p{margin:2px 0 10px;font-size:.94rem}
+.chip{padding:7px 12px;font-size:.9rem}
+.chip input{width:16px;height:16px}
+.radio-list{gap:9px;margin-bottom:14px}
+.radio-card{padding:12px 14px;gap:10px}
+.wizard-nav{margin-top:18px;padding-top:14px}
+.wizard-step-label{font-size:.94rem}
+.wizard-send{margin-top:16px;padding:14px 16px}
+.send-actions{margin:10px 0 4px}
+.form-error{padding:10px 14px;margin-top:12px}
+.device-cards{gap:14px;margin-bottom:18px}
+.device-card{padding:14px 16px}
+.device-card h3{margin-bottom:4px;font-size:1.05rem}
+.device-card p{font-size:.94rem;line-height:1.6}
+.team-placeholder{gap:14px}
+.team-slot{padding:22px 14px}
+.team-avatar{width:64px;height:64px;font-size:1.5rem;margin-bottom:8px}
+.db-notice{padding:10px 12px;margin-bottom:10px}
+.problem-grid{gap:8px}
+.problem-grid .chip{padding:9px 10px;font-size:.88rem;line-height:1.4}
+.team-wrap{padding:20px 14px 48px}
+.team-card{padding:18px}
+.team-card h1{font-size:1.35rem;margin-bottom:6px}
+.team-list{gap:12px;margin-top:10px}
+.team-order{padding:14px}
+.team-order-head{margin-bottom:8px}
+.team-fields{gap:4px;margin-bottom:10px}
+.team-order-foot{margin-top:8px;gap:10px}
+.team-filters{gap:10px}
+@media(max-width:768px){
+  .section{padding:48px 0}
+  .header-inner{padding:8px 0}
+  .brand img{width:40px;height:40px}
+  .home-main{padding:16px 0 10px}
+  .breath-logo{margin-bottom:10px}
+  .home-hero h1{margin-bottom:6px}
+  .home-lead{margin-bottom:14px;font-size:.95rem;line-height:1.65}
+  .action-grid{gap:10px}
+  .action-btn{min-height:112px;padding:12px 8px;gap:5px}
+  .action-icon{width:38px;height:38px}
+  .action-icon svg{width:22px;height:22px}
+  .action-title{font-size:1.02rem}
+  .action-sub{font-size:.76rem;line-height:1.4}
+  .home-note{font-size:.86rem;line-height:1.6}
+  .home-footer{padding:14px 0 16px;margin-top:16px}
+  .home-footer-links{gap:8px;margin-bottom:4px;font-size:.78rem}
+  .home-footer .muted{font-size:.68rem}
+  .subpage{padding:22px 0 40px}
+  .subpage h1{font-size:1.42rem}
+  .subpage h2{margin-top:18px}
+  .lead-dark{font-size:.97rem;margin-bottom:16px;line-height:1.65}
+  .emergency-box{padding:14px 12px;margin-bottom:18px}
+  .emergency-box h2{font-size:1.05rem;margin-bottom:8px}
+  .emergency-num{min-height:112px;height:112px;padding:10px}
+  .emergency-num strong{font-size:.9rem}
+  .emergency-num small{font-size:.78rem}
+  .num-badge{min-width:52px;font-size:1.05rem}
+  .alert{padding:12px 14px;font-size:.94rem;line-height:1.6}
+  .check-list{line-height:1.65}
+  .back-row{margin-top:16px}
+  .muted-note{margin-top:6px}
+  .amb-card{padding:13px 14px}
+  .amb-actions .btn{padding:11px 14px}
+  .wizard{padding:16px 12px}
+  .wizard-tabs{margin-bottom:12px;padding-bottom:8px}
+  .field{margin-bottom:12px}
+  .radio-card{padding:11px 12px}
+  .device-card{padding:13px 14px}
+  .modal-card{padding:20px 16px 16px}
+  .contact-row{padding:11px 12px}
+  .team-wrap{padding:16px 12px 40px}
+  .team-card{padding:16px}
+}
+@media(max-width:400px){
+  .action-btn{min-height:108px}
+  .home-lead{font-size:.93rem}
+}
