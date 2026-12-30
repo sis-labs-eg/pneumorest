@@ -199,9 +199,12 @@ a{color:var(--teal-dark)}
 .home-main{padding:38px 0 18px}
 .home-hero{text-align:center;width:min(1080px,92%);margin-inline:auto}
 .breath-logo{position:relative;width:min(300px,62vw);margin:0 auto 22px;animation:breathGlow 4.2s ease-in-out infinite}
-.breath-logo .breath-base{width:100%;height:auto;border-radius:50%;box-shadow:0 22px 50px rgba(10,46,79,.28)}
-.breath-logo .breath-lungs{position:absolute;inset-inline-start:27%;top:10.5%;width:46%;height:auto;transform-origin:50% 55%;animation:breathe 4.2s ease-in-out infinite}
+.breath-logo .breath-base{position:relative;z-index:1;width:100%;height:auto;border-radius:50%;box-shadow:0 22px 50px rgba(10,46,79,.28)}
+.breath-logo .breath-glow{position:absolute;z-index:2;inset-inline-start:27%;top:10.5%;width:46%;pointer-events:none;transform-origin:50% 55%;animation:inhaleGlow 4.2s ease-in-out infinite}
+.breath-logo .breath-glow::before{content:"";display:block;width:100%;height:0;padding-top:84.8%;border-radius:50%;background:radial-gradient(ellipse 43% 52% at 25% 55%,rgba(11,179,163,.48) 0%,rgba(11,179,163,.28) 42%,rgba(11,179,163,0) 100%),radial-gradient(ellipse 43% 52% at 75% 55%,rgba(11,179,163,.48) 0%,rgba(11,179,163,.28) 42%,rgba(11,179,163,0) 100%)}
+.breath-logo .breath-lungs{position:absolute;z-index:3;inset-inline-start:27%;top:10.5%;width:46%;height:auto;transform-origin:50% 55%;animation:breathe 4.2s ease-in-out infinite}
 @keyframes breathe{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.12);opacity:1}}
+@keyframes inhaleGlow{0%,100%{transform:scale(.88);opacity:.04}22%{transform:scale(.93);opacity:.16}50%{transform:scale(1.08);opacity:.78}68%{transform:scale(1.03);opacity:.42}82%{transform:scale(.92);opacity:.12}}
 @keyframes breathGlow{0%,100%{filter:drop-shadow(0 10px 22px rgba(11,179,163,.12))}50%{filter:drop-shadow(0 14px 30px rgba(11,179,163,.30))}}
 
 .home-hero h1{font-size:clamp(1.9rem,4.4vw,3rem);font-weight:900;color:var(--navy);line-height:1.4;margin:0 0 12px}
@@ -391,7 +394,8 @@ a{color:var(--teal-dark)}
   .brand-text strong{font-size:1rem}
 }
 @media (prefers-reduced-motion:reduce){
-  .bg-life .blob,.breath-logo,.breath-logo .breath-lungs{animation:none}
+  .bg-life .blob,.breath-logo,.breath-logo .breath-lungs,.breath-logo .breath-glow{animation:none}
+  .breath-logo .breath-glow{display:none}
 }
 
 /* service + device icons (local inline SVG, brand colours) */
