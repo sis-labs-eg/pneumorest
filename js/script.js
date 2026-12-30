@@ -184,3 +184,21 @@ if (revealEls.length) {
     revealEls.forEach(el => el.classList.add('in'));
   }
 }
+
+// ---- Mobile menu ----
+const menuBtn = document.querySelector('.menu-btn');
+const mainNav = document.querySelector('.main-nav');
+if (menuBtn && mainNav) {
+  menuBtn.addEventListener('click', function(){
+    const open = mainNav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuBtn.setAttribute('aria-label', open ? 'إغلاق القائمة' : 'فتح القائمة');
+  });
+  mainNav.querySelectorAll('a, button').forEach(function(el){
+    el.addEventListener('click', function(){
+      mainNav.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.setAttribute('aria-label', 'فتح القائمة');
+    });
+  });
+}
