@@ -400,6 +400,15 @@ a{color:var(--teal-dark)}
 .device-type-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .device-type-grid .chip{justify-content:flex-start;min-width:0}
 .device-type-grid .chip-wide{grid-column:1/-1;justify-content:center}
+
+/* health-problem choices: uniform 2-per-row grid, no clipping (Osama 31 Dec 2026) */
+fieldset.field{min-width:0}
+.problem-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;align-items:stretch}
+.problem-grid .chip{display:flex;align-items:flex-start;min-width:0;border-radius:14px;padding:10px 12px;font-size:.9rem;line-height:1.45}
+.problem-grid .chip input{flex:0 0 auto;margin-top:2px}
+.problem-grid .chip-text{min-width:0;overflow-wrap:break-word}
+.problem-grid .chip:has(input:checked){background:#c9ecdf;border-color:var(--teal-dark);box-shadow:inset 0 0 0 1px var(--teal-dark)}
+@media(min-width:769px){.problem-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:768px){
 .svc-icon{width:40px;height:40px;flex-basis:40px;border-radius:11px}
 .svc-icon svg{width:24px;height:24px}
