@@ -480,3 +480,5 @@ fieldset.field{min-width:0}
   .home-footer-links>span:not(.footer-sep){flex-wrap:nowrap;gap:4px}
   .home-footer-links>span:not(.footer-sep) [dir="ltr"]{display:inline-block;white-space:nowrap}
 }
+
+@media(max-width:768px){.home-footer-links>span:not(.footer-sep)>a{display:inline-flex;align-items:center;min-height:36px}}
