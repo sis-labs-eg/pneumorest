@@ -1,19 +1,18 @@
-// Pneumorest requests -> Supabase (public.requests).
-// Anonymous visitors can only INSERT a new request (enforced by RLS +
-// column grants + a trigger in supabase/schema.sql). Reading/updating
-// orders requires a logged-in team member (see team-orders.html).
+// Pneumorest requests -> Cloudflare Worker + D1 (pneumorest-requests).
+// Anonymous visitors can only POST a new request to the Worker's
+// insert-only endpoint (validated server-side; see cloudflare/src/index.js).
+// Reading/updating orders requires team auth (see team-orders.html).
+// No server secret is used here: only the public Worker URL from config.js.
 // WhatsApp/email remain as an optional patient notification/copy path;
-// when Supabase is not configured yet, behaviour is unchanged (the
-// existing WhatsApp/email handlers in script.js simply proceed).
+// when the Worker is not configured, behaviour is unchanged.
 (function () {
   'use strict';
 
   function cfg() {
-    var c = window.PNEUMOREST_SUPABASE || {};
+    var c = window.PNEUMOREST_WORKER || {};
     var url = (c.url || '').trim().replace(/\/+$/, '');
-    var anonKey = (c.anonKey || '').trim();
-    if (!url || !anonKey) return null;
-    return { url: url, anonKey: anonKey };
+    if (!url) return null;
+    return { url: url };
   }
   function isConfigured() { return !!cfg(); }
 
@@ -127,20 +126,15 @@
     if (lastSaved[kind] && lastSaved[kind].signature === signature) return lastSaved[kind].result;
     showNotice(form, 'جاري تسجيل الطلب في النظام…', 'busy');
     try {
-      var res = await fetch(c.url + '/rest/v1/requests', {
+      payload._hp = '';
+      var res = await fetch(c.url + '/api/orders', {
         method: 'POST',
-        headers: {
-          apikey: c.anonKey,
-          Authorization: 'Bearer ' + c.anonKey,
-          'Content-Type': 'application/json',
-          Prefer: 'return=representation'
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       });
       if (!res.ok) throw new Error('HTTP ' + res.status);
-      var data = await res.json().catch(function () { return []; });
-      var row = Array.isArray(data) && data.length ? data[0] : null;
-      var result = { ok: true, id: row && row.id ? row.id : null };
+      var data = await res.json().catch(function () { return {}; });
+      var result = { ok: true, id: data && data.id ? data.id : null };
       lastSaved[kind] = { signature: signature, result: result };
       showNotice(form, 'تمام، طلبك اتسجل عندنا في النظام' +
         (result.id ? ' (رقم الطلب: ' + String(result.id).slice(0, 8) + ')' : '') +

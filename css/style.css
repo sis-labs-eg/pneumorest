@@ -392,7 +392,7 @@ a{color:var(--teal-dark)}
 .device-icon svg{width:27px;height:27px}
 }
 
-/* requests -> Supabase notice + save button (js/orders.js) */
+/* requests -> Cloudflare Worker notice + save button (js/orders.js) */
 .db-save-btn{background:var(--teal-dark);color:#fff;width:100%;margin:0 0 12px}
 .db-notice{border-radius:12px;padding:12px 14px;font-weight:700;line-height:1.6;margin:0 0 12px}
 .db-notice[data-state="success"]{background:#e7f6f0;color:#075e54;border:1px solid #9fd8c8}

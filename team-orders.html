@@ -23,15 +23,11 @@
 <main class="container team-wrap">
   <section class="team-card" id="loginCard">
     <h1>دخول الفريق</h1>
-    <p class="muted">الصفحة دي للفريق بس لمتابعة طلبات الخدمة والأجهزة. سجل دخول بإيميل وباسورد الفريق.</p>
+    <p class="muted">الصفحة دي للفريق بس لمتابعة طلبات الخدمة والأجهزة. الدخول بمفتاح الفريق السري — الطلبات مش بتظهر لأي حد من غيره.</p>
     <form id="teamLoginForm" novalidate>
       <label class="field">
-        <span>الإيميل</span>
-        <input type="email" name="email" autocomplete="username" required dir="ltr">
-      </label>
-      <label class="field">
-        <span>كلمة المرور</span>
-        <input type="password" name="password" autocomplete="current-password" required dir="ltr">
+        <span>مفتاح دخول الفريق</span>
+        <input type="password" name="access_key" autocomplete="current-password" required dir="ltr">
       </label>
       <p class="form-error" id="loginError" hidden></p>
       <button type="submit" class="btn team-login-btn" id="loginBtn">دخول</button>

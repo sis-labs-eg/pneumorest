@@ -1,0 +1,13 @@
+name = "pneumorest-requests"
+main = "src/index.js"
+compatibility_date = "2024-11-01"
+workers_dev = true
+preview_urls = false
+
+[vars]
+TEAM_EMAILS = "sis.support.eg@gmail.com"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "pneumorest-requests"
+database_id = "7765c5d0-6f29-4823-9ef9-c46f8fb28d90"

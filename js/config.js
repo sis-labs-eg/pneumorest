@@ -1,15 +1,13 @@
-// Supabase publishable configuration for Pneumorest request storage.
+// Cloudflare Worker configuration for Pneumorest request storage.
 //
-// The anon (publishable) key is safe to commit: Row Level Security lets
-// anonymous visitors ONLY insert a new request. They can never read orders.
-// NEVER put a service_role key or any server secret in this file, in this
-// repo, or anywhere in the front-end.
+// The Worker URL (https://pneumorest-requests.sis-support-eg.workers.dev)
+// is PUBLIC by design: visitors may only POST a new request to its
+// insert-only /api/orders endpoint. Reading or updating orders requires
+// team auth enforced server-side. NEVER put a team token, API token or
+// any server secret in this file, in this repo, or in the front-end.
 //
-// Activation steps (see supabase/README-SETUP.md):
-// 1) Create the Supabase project and run supabase/schema.sql in SQL Editor.
-// 2) Create the team Auth users and add their emails to public.team_members.
-// 3) Paste the Project URL and anon/publishable key below.
-window.PNEUMOREST_SUPABASE = {
-  url: '',
-  anonKey: ''
+// Backend: Cloudflare D1 database "pneumorest-requests" +
+// Worker "pneumorest-requests" (see cloudflare/ in this repo).
+window.PNEUMOREST_WORKER = {
+  url: 'https://pneumorest-requests.sis-support-eg.workers.dev'
 };
