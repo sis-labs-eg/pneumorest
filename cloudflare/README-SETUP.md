@@ -57,7 +57,7 @@ npx wrangler deploy --config cloudflare/wrangler.toml
 
 - **إيميل (Resend — رسمي ومجاني):** لو السر `RESEND_API_KEY` مضبوط،
   الـWorker يبعت من `NOTIFY_FROM_EMAIL` إلى `NOTIFY_TO_EMAIL`
-  (`sis.support.eg@gmail.com`). من غير المفتاح الرسالة بتتخطى بهدوء
+  (`pneumorest@outlook.com`). من غير المفتاح الرسالة بتتخطى بهدوء
   وحالة الرد تبقى `not_configured`. ضبط المفتاح:
   `npx wrangler secret put RESEND_API_KEY` — المفتاح سر Worker بس،
   عمره ما يدخل الفرونت أو الريبو.

@@ -60,4 +60,4 @@ CREATE TABLE IF NOT EXISTS team_members (
 );
 
 INSERT OR IGNORE INTO team_members (email, display_name, active, created_at)
-VALUES ('sis.support.eg@gmail.com', 'SIS Support', 1, datetime('now'));
+VALUES ('pneumorest@outlook.com', 'Pneumorest', 1, datetime('now'));

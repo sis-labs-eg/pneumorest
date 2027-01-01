@@ -63,7 +63,7 @@ function timingSafeEqual(a, b) {
   return diff === 0;
 }
 function teamEmails(env) {
-  return String(env.TEAM_EMAILS || 'sis.support.eg@gmail.com')
+  return String(env.TEAM_EMAILS || 'pneumorest@outlook.com')
     .split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
 }
 function adminAuth(req, env) {
@@ -219,7 +219,7 @@ async function notifyEmail(env, summary) {
       },
       body: JSON.stringify({
         from: String(env.NOTIFY_FROM_EMAIL || 'Pneumorest <onboarding@resend.dev>'),
-        to: [String(env.NOTIFY_TO_EMAIL || 'sis.support.eg@gmail.com')],
+        to: [String(env.NOTIFY_TO_EMAIL || 'pneumorest@outlook.com')],
         subject: summary.title,
         text: summary.text,
       }),
